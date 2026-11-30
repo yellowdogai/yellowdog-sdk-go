@@ -313,6 +313,14 @@ func (c *HTTPClient) BaseURL() string {
 	return c.baseURL
 }
 
+// WithBaseURL returns a copy of the client that sends its requests to baseURL, sharing everything else, including the
+// underlying *http.Client and its connection pool.
+func (c *HTTPClient) WithBaseURL(baseURL string) *HTTPClient {
+	copied := *c
+	copied.baseURL = baseURL
+	return &copied
+}
+
 // AuthorizationHeader returns the authorization header value for API requests.
 func (c *HTTPClient) AuthorizationHeader() string {
 	return fmt.Sprintf("yd-key %s:%s", c.apiKey, c.apiSecret)

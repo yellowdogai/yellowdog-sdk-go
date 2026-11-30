@@ -1,6 +1,7 @@
 package yellowdog
 
 import (
+	"cmp"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -55,10 +56,61 @@ type Config struct {
 	Logger *slog.Logger
 }
 
-// ServicesSchema locates the YellowDog Platform services.
+// ServicesSchema locates the YellowDog Platform services. Every service is reached at DefaultURL, unless its own URL is
+// set. Set a service's URL only when it is not served from DefaultURL.
 type ServicesSchema struct {
-	// DefaultURL is the base URL of the YellowDog Platform, e.g. "https://api.yellowdog.ai"
+	// DefaultURL is the base URL of the YellowDog Platform, e.g. "https://api.yellowdog.ai". Leave out any service's
+	// path, such as /compute, as the clients add it.
 	DefaultURL string
+
+	// AccountServiceURL is the base URL of the account service, used by the Account, Application, Keyring and
+	// Namespaces clients. Leave out the service's paths, such as /namespaces, as the clients add them. If empty,
+	// DefaultURL is used.
+	AccountServiceURL string
+
+	// ComputeServiceURL is the base URL of the compute service, used by the Compute client. Leave out the service's
+	// path, /compute, as the client adds it. If empty, DefaultURL is used.
+	ComputeServiceURL string
+
+	// SchedulerServiceURL is the base URL of the scheduler service, used by the Work and WorkerPool clients. Leave out
+	// the service's paths, such as /work, as the clients add them. If empty, DefaultURL is used.
+	SchedulerServiceURL string
+
+	// ImagesServiceURL is the base URL of the images service, used by the Images client. Leave out the service's path,
+	// /images, as the client adds it. If empty, DefaultURL is used.
+	ImagesServiceURL string
+
+	// UsageServiceURL is the base URL of the usage service, used by the Allowances client. Leave out the service's
+	// path, /allowances, as the client adds it. If empty, DefaultURL is used.
+	UsageServiceURL string
+
+	// CloudInfoServiceURL is the base URL of the cloud info service, used by the CloudInfo client. Leave out the
+	// service's path, /cloudInfo, as the client adds it. If empty, DefaultURL is used.
+	CloudInfoServiceURL string
+}
+
+func (s ServicesSchema) accountServiceURLOrDefault() string {
+	return cmp.Or(s.AccountServiceURL, s.DefaultURL)
+}
+
+func (s ServicesSchema) computeServiceURLOrDefault() string {
+	return cmp.Or(s.ComputeServiceURL, s.DefaultURL)
+}
+
+func (s ServicesSchema) schedulerServiceURLOrDefault() string {
+	return cmp.Or(s.SchedulerServiceURL, s.DefaultURL)
+}
+
+func (s ServicesSchema) imagesServiceURLOrDefault() string {
+	return cmp.Or(s.ImagesServiceURL, s.DefaultURL)
+}
+
+func (s ServicesSchema) usageServiceURLOrDefault() string {
+	return cmp.Or(s.UsageServiceURL, s.DefaultURL)
+}
+
+func (s ServicesSchema) cloudInfoServiceURLOrDefault() string {
+	return cmp.Or(s.CloudInfoServiceURL, s.DefaultURL)
 }
 
 // APIKey is an application's API key, which authenticates the application with the YellowDog Platform.

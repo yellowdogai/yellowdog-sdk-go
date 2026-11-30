@@ -13,8 +13,7 @@ import (
 // PlatformClient is the main entry point for the YellowDog SDK.
 // It provides access to all YellowDog Platform services.
 type PlatformClient struct {
-	config     *Config
-	httpClient *internal.HTTPClient
+	config *Config
 
 	Compute     *compute.ComputeClient
 	Work        *scheduler.WorkClient
@@ -55,23 +54,27 @@ func NewClient(config *Config) (*PlatformClient, error) {
 		},
 	})
 
-	client := &PlatformClient{
-		config:     config,
-		httpClient: httpClient,
-	}
+	schema := config.ServicesSchema
+	accountHTTPClient := httpClient.WithBaseURL(schema.accountServiceURLOrDefault())
+	computeHTTPClient := httpClient.WithBaseURL(schema.computeServiceURLOrDefault())
+	schedulerHTTPClient := httpClient.WithBaseURL(schema.schedulerServiceURLOrDefault())
+	imagesHTTPClient := httpClient.WithBaseURL(schema.imagesServiceURLOrDefault())
+	usageHTTPClient := httpClient.WithBaseURL(schema.usageServiceURLOrDefault())
+	cloudInfoHTTPClient := httpClient.WithBaseURL(schema.cloudInfoServiceURLOrDefault())
 
-	client.Compute = compute.NewComputeClient(httpClient)
-	client.Work = scheduler.NewWorkClient(httpClient)
-	client.WorkerPool = scheduler.NewWorkerPoolClient(httpClient)
-	client.Keyring = account.NewKeyringClient(httpClient)
-	client.Images = images.NewImagesClient(httpClient)
-	client.Allowances = usage.NewAllowancesClient(httpClient)
-	client.CloudInfo = cloudinfo.NewCloudInfoClient(httpClient)
-	client.Account = account.NewAccountClient(httpClient)
-	client.Application = account.NewApplicationClient(httpClient)
-	client.Namespaces = account.NewNamespacesClient(httpClient)
-
-	return client, nil
+	return &PlatformClient{
+		config:      config,
+		Compute:     compute.NewComputeClient(computeHTTPClient),
+		Work:        scheduler.NewWorkClient(schedulerHTTPClient),
+		WorkerPool:  scheduler.NewWorkerPoolClient(schedulerHTTPClient),
+		Keyring:     account.NewKeyringClient(accountHTTPClient),
+		Images:      images.NewImagesClient(imagesHTTPClient),
+		Allowances:  usage.NewAllowancesClient(usageHTTPClient),
+		CloudInfo:   cloudinfo.NewCloudInfoClient(cloudInfoHTTPClient),
+		Account:     account.NewAccountClient(accountHTTPClient),
+		Application: account.NewApplicationClient(accountHTTPClient),
+		Namespaces:  account.NewNamespacesClient(accountHTTPClient),
+	}, nil
 }
 
 // Close ends the client's subscriptions to live updates, without notifying their listeners. It

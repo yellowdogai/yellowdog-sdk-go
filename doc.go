@@ -21,8 +21,12 @@
 // set directly, including Timeout, UserAgentProducts, HTTPClient for
 // supplying your own *http.Client, and Logger for logging every request and
 // response in full. [NewClient] validates the configuration and fails if the
-// URL or either part of the API key is missing, or a Retry setting is
+// DefaultURL or either part of the API key is missing, or a Retry setting is
 // negative.
+//
+// Every service is reached at the [ServicesSchema] DefaultURL. Where a service
+// is served from somewhere else, set its own URL, such as ComputeServiceURL,
+// and its clients will use that instead.
 //
 // # Retries
 //
