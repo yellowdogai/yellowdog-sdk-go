@@ -52,6 +52,10 @@ func (c *KeyringClient) GrantApplicationAccessToKeyring(ctx context.Context, key
 	return c.proxy.grantApplicationAccessToKeyring(ctx, keyringName, applicationId, applicationApiKey)
 }
 
+func (c *KeyringClient) RevokeApplicationAccessToKeyring(ctx context.Context, keyringName string, applicationId string) (*model.Keyring, error) {
+	return c.proxy.revokeApplicationAccessToKeyring(ctx, keyringName, applicationId)
+}
+
 func (c *KeyringClient) PutCredential(ctx context.Context, keyring *model.Keyring, credential model.Credential) (*model.Keyring, error) {
 	return c.proxy.putCredential(ctx, keyring, credential)
 }

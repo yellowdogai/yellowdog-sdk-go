@@ -96,6 +96,15 @@ func (p *keyringClientProxy) grantApplicationAccessToKeyring(ctx context.Context
 	return &result, nil
 }
 
+func (p *keyringClientProxy) revokeApplicationAccessToKeyring(ctx context.Context, keyringName string, applicationId string) (*model.Keyring, error) {
+	var result model.Keyring
+	path := fmt.Sprintf("%s/%s/access/applications/%s", keyringServicePath, keyringName, applicationId)
+	if err := p.http.DeleteWithResult(ctx, path, &result); err != nil {
+		return nil, fmt.Errorf("revoke application access to keyring: %w", err)
+	}
+	return &result, nil
+}
+
 func (p *keyringClientProxy) putCredential(ctx context.Context, keyring *model.Keyring, credential model.Credential) (*model.Keyring, error) {
 	return p.putCredentialByName(ctx, keyring.Name.Or(""), credential)
 }

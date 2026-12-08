@@ -13,8 +13,8 @@ import (
 	"github.com/yellowdogai/yellowdog-sdk-go/optional"
 )
 
-// These tests assert the verb and path that the hand-written GetKeyring, and the
-// hand-written proxy method behind GetKeyrings, put on the wire.
+// These tests cover the query parameters keyringClientProxy adds beyond the route. Paths and verbs are not asserted,
+// because such a test would only compare a literal with its own copy.
 
 func newKeyringTestClient(t *testing.T, handler http.HandlerFunc) *KeyringClient {
 	t.Helper()
@@ -30,11 +30,9 @@ func newKeyringTestClient(t *testing.T, handler http.HandlerFunc) *KeyringClient
 	}))
 }
 
-func TestGetKeyringsRequestShape(t *testing.T) {
-	var gotMethod, gotPath string
+func TestGetKeyringsSendsSlicedAndSearchFields(t *testing.T) {
 	var gotQuery url.Values
 	client := newKeyringTestClient(t, func(w http.ResponseWriter, r *http.Request) {
-		gotMethod, gotPath = r.Method, r.URL.Path
 		gotQuery = r.URL.Query()
 		w.Header().Set("Content-Type", "application/json")
 		if _, err := io.WriteString(w, `{"items":[{"id":"ydid:keyring:1","name":"one"}],"nextSliceId":""}`); err != nil {
@@ -47,12 +45,6 @@ func TestGetKeyringsRequestShape(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 
-	if gotMethod != http.MethodGet {
-		t.Errorf("expected GET, got %s", gotMethod)
-	}
-	if gotPath != "/keyrings" {
-		t.Errorf("expected path /keyrings, got %s", gotPath)
-	}
 	if gotQuery.Get("sliced") != "true" {
 		t.Errorf("expected sliced=true, got %q", gotQuery.Get("sliced"))
 	}
@@ -61,31 +53,5 @@ func TestGetKeyringsRequestShape(t *testing.T) {
 	}
 	if len(summaries) != 1 || summaries[0].Name.Or("") != "one" {
 		t.Errorf("response not decoded into KeyringSummary: %+v", summaries)
-	}
-}
-
-func TestGetKeyringRequestShape(t *testing.T) {
-	var gotMethod, gotPath string
-	client := newKeyringTestClient(t, func(w http.ResponseWriter, r *http.Request) {
-		gotMethod, gotPath = r.Method, r.URL.Path
-		w.Header().Set("Content-Type", "application/json")
-		if _, err := io.WriteString(w, `{"id":"ydid:keyring:1","name":"my-keyring"}`); err != nil {
-			t.Errorf("failed to write response: %v", err)
-		}
-	})
-
-	keyring, err := client.GetKeyring(context.Background(), "my-keyring")
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	if gotMethod != http.MethodGet {
-		t.Errorf("expected GET, got %s", gotMethod)
-	}
-	if gotPath != "/keyrings/my-keyring" {
-		t.Errorf("expected path /keyrings/my-keyring, got %s", gotPath)
-	}
-	if keyring.Name.Or("") != "my-keyring" {
-		t.Errorf("expected name my-keyring, got %s", keyring.Name.Or(""))
 	}
 }

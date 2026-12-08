@@ -384,6 +384,7 @@ type AzureInstancesComputeSource struct {
 	UseAcceleratedNetworking      optional.Optional[bool]                    `json:"useAcceleratedNetworking,omitzero"`
 	UseSpot                       optional.Optional[bool]                    `json:"useSpot,omitzero"`
 	SpotMaxPrice                  optional.Optional[float64]                 `json:"spotMaxPrice,omitzero"`
+	TrustedLaunch                 optional.Optional[AzureTrustedLaunch]      `json:"trustedLaunch,omitzero"`
 	Limit                         int                                        `json:"limit"`
 	InstanceSummary               optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
 	Status                        optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
@@ -421,6 +422,7 @@ type AzureScaleSetComputeSource struct {
 	UseAcceleratedNetworking      optional.Optional[bool]                    `json:"useAcceleratedNetworking,omitzero"`
 	UseSpot                       optional.Optional[bool]                    `json:"useSpot,omitzero"`
 	SpotMaxPrice                  optional.Optional[float64]                 `json:"spotMaxPrice,omitzero"`
+	TrustedLaunch                 optional.Optional[AzureTrustedLaunch]      `json:"trustedLaunch,omitzero"`
 	Limit                         int                                        `json:"limit"`
 	InstanceSummary               optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
 	Status                        optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
@@ -433,6 +435,12 @@ type AzureScaleSetComputeSource struct {
 
 func (a *AzureScaleSetComputeSource) GetId() string   { v, _ := a.Id.Get(); return v }
 func (a *AzureScaleSetComputeSource) GetName() string { return a.Name }
+
+type AzureTrustedLaunch struct {
+	Enabled           bool                    `json:"enabled"`
+	SecureBootEnabled optional.Optional[bool] `json:"secureBootEnabled,omitzero"`
+	VTpmEnabled       optional.Optional[bool] `json:"vTpmEnabled,omitzero"`
+}
 
 type BestComputeSourceReport struct {
 	CreatedTime                    optional.Optional[time.Time]                             `json:"createdTime,omitzero"`
@@ -857,7 +865,7 @@ func (e *ExternalUser) GetName() string { return e.Name }
 // RetryPolicy.
 //
 // A FailurePolicy can be used in conjunction with a RetryPolicy or the deprecated
-// RunSpecification.SetMaximumTaskRetries}/RunSpecification.SetRetryableErrors.
+// RunSpecification.MaximumTaskRetries/RunSpecification.RetryableErrors.
 type FailurePolicy struct {
 	ResubmissionDestinations []ResubmissionDestination `json:"resubmissionDestinations"`
 }
@@ -1538,6 +1546,7 @@ type ServicesSchema struct {
 	CloudInfoServiceUrl optional.Optional[string]   `json:"cloudInfoServiceUrl,omitzero"`
 	MetricsServiceUrl   optional.Optional[string]   `json:"metricsServiceUrl,omitzero"`
 	ConnectionTimeout   optional.Optional[Duration] `json:"connectionTimeout,omitzero" yd:"default=90s"`
+	RequestTimeout      optional.Optional[Duration] `json:"requestTimeout,omitzero" yd:"default=90s"`
 }
 
 // Defines a simulated source of compute that can be used to test the YellowDog Compute system.
