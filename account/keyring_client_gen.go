@@ -20,6 +20,7 @@ func NewKeyringClient(httpClient *internal.HTTPClient) *KeyringClient {
 	return &KeyringClient{proxy: newKeyringClientProxy(httpClient)}
 }
 
+// Deprecated: Do not use.
 func (c *KeyringClient) CreateKeyring(ctx context.Context, name string, description string) (*model.Keyring, error) {
 	return c.proxy.createKeyring(ctx, name, description)
 }

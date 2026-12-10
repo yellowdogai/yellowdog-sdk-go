@@ -25,9 +25,13 @@ func ExampleKeyringClient() {
 	ctx := context.Background()
 
 	// Create a keyring
-	keyring, err := client.Keyring.CreateKeyring(ctx, "my-keyring", "")
+	response, err := client.Keyring.AddKeyring(ctx, "my-keyring", "")
 	if err != nil {
 		log.Fatal(err)
+	}
+	keyring, ok := response.Keyring.Get()
+	if !ok {
+		log.Fatal("The response has no keyring")
 	}
 	// The API response may not include the keyring name; set it from the request
 	keyring.Name = optional.Of("my-keyring")
@@ -39,21 +43,21 @@ func ExampleKeyringClient() {
 	awsCred.AccessKeyId = "AKIAIOSFODNN7EXAMPLE"
 	awsCred.SecretAccessKey = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
 
-	updated, err := client.Keyring.PutCredential(ctx, keyring, awsCred)
+	updated, err := client.Keyring.PutCredential(ctx, &keyring, awsCred)
 	if err != nil {
 		log.Fatal(err)
 	}
 	log.Printf("Keyring now has %d credential(s)\n", len(updated.Credentials))
 
 	// Remove a credential using the object overload
-	updated, err = client.Keyring.DeleteCredential(ctx, keyring, "my-aws-cred")
+	updated, err = client.Keyring.DeleteCredential(ctx, &keyring, "my-aws-cred")
 	if err != nil {
 		log.Fatal(err)
 	}
 	log.Printf("Keyring now has %d credential(s)\n", len(updated.Credentials))
 
 	// Cleanup
-	if err := client.Keyring.DeleteKeyring(ctx, keyring); err != nil {
+	if err := client.Keyring.DeleteKeyring(ctx, &keyring); err != nil {
 		log.Printf("Failed to delete keyring: %v", err)
 	}
 }
