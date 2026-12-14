@@ -1931,3 +1931,69 @@ type WorkerSummary struct {
 	LastReleasedTime   optional.Optional[time.Time] `json:"lastReleasedTime,omitzero"`
 	LastUpdatedTime    optional.Optional[time.Time] `json:"lastUpdatedTime,omitzero"`
 }
+
+const (
+	// The maximum length of a tag value
+	TaggedMaxTagLength = 200
+)
+
+const (
+	AllowanceDescriptionMaxLength = 100
+)
+
+const (
+	AttributePreferenceDefaultWeight = 1
+)
+
+const (
+	ComputeSourceDefaultAssignPublicIp = false
+)
+
+const (
+	// The maximum number of instances that can be requested in a single API call due to maximum number
+	// of EBS volumes Set to the lowest constraint across all regions. The validation message in
+	// @AwsInstancesComputeSourceValidator should be aligned if changed
+	AwsInstancesComputeSourceBulkInsertSingleRequestMax = 500
+)
+
+const (
+	// The maximum number of instances that can be requested in a single API call to GCE The validation
+	// message in @GceInstancesComputeSourceValidator should be aligned if changed
+	GceInstancesComputeSourceBulkInsertSingleRequestMax = 1000
+)
+
+const (
+	// The default maximum number of retries (3)
+	RetryPropertiesDefaultMaxAttempts = 3
+)
+
+const (
+	// The node running the Task was lost without a preemption warning, e.g. it was terminated, became
+	// unreachable, or was preempted on a provider whose preemption warnings the agent cannot detect.
+	TaskErrorTypeNodeLost = "NODE_LOST"
+	// The node running the Task was lost after its agent received a preemption warning. Only raised
+	// where the agent can detect preemption warnings from the provider. Elsewhere, a preempted node
+	// raises TaskErrorTypeNodeLost.
+	TaskErrorTypeNodePreempted = "NODE_PREEMPTED"
+	// Deprecated: Use TaskErrorTypeNodeLost and TaskErrorTypeNodePreempted instead
+	TaskErrorTypeAllocationLost        = "ALLOCATION_LOST"
+	TaskErrorTypeResourceRequestFailed = "RESOURCE_REQUEST_FAILED"
+	TaskErrorTypeTimedOut              = "TIMED_OUT"
+	TaskErrorTypeUnableStartProcess    = "UNABLE_START_PROCESS"
+	// The Task was TaskStatusExecuting, and errored with a non-zero exit code
+	TaskErrorTypeProcessNonZeroExit = "PROCESS_NON_ZERO_EXIT"
+	// The Task could not use the data client because it was disabled during TaskStatusDownloading or
+	// TaskStatusUploading.
+	TaskErrorTypeDataClientDisabled = "DATA_CLIENT_DISABLED"
+	TaskErrorTypeUnknownError       = "UNKNOWN_ERROR"
+	TaskErrorTypeOutputNotFound     = "OUTPUT_NOT_FOUND"
+	TaskErrorTypeInputNotFound      = "INPUT_NOT_FOUND"
+	// No longer raised, as a task status transition is no longer refused when its worker has been
+	// released.
+	TaskErrorTypeTransitionRefused   = "TRANSITION_REFUSED"
+	TaskErrorTypeUnableWriteTaskData = "UNABLE_WRITE_TASK_DATA"
+)
+
+const (
+	WorkRequirementTaskGroupsMax = 1000
+)

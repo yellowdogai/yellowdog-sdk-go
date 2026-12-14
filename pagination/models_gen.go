@@ -13,3 +13,8 @@ type SliceReference struct {
 	SliceId optional.Optional[string] `json:"sliceId,omitzero"`
 	Size    optional.Optional[int]    `json:"size,omitzero"`
 }
+
+const (
+	SliceReferenceMaxSize = 1000
+	SliceReferenceMinSize = 1
+)
