@@ -1595,9 +1595,6 @@ type MachineImageGroup struct {
 	Images []MachineImage `json:"images,omitempty"`
 }
 
-type ModelException struct {
-}
-
 type Namespace struct {
 	Id        string `json:"id"`
 	Namespace string `json:"namespace"`
