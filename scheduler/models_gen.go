@@ -8,9 +8,16 @@ import "github.com/yellowdogai/yellowdog-sdk-go/model"
 import "time"
 
 type AddConfiguredWorkerPoolRequest struct {
-	Name       string                                                  `json:"name"`
-	Namespace  optional.Optional[string]                               `json:"namespace,omitzero"`
-	TokenTtl   optional.Optional[model.Duration]                       `json:"tokenTtl,omitzero"`
+	// The name used to uniquely identify the worker pool.
+	Name string `json:"name"`
+
+	// The namespace that this worker pool is constrained to.
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
+	// The time-to-live of the worker pool token. Workers have this much time, from the creation of the
+	// worker token, to register. If not set, workers have an unlimited length of time to register.
+	TokenTtl optional.Optional[model.Duration] `json:"tokenTtl,omitzero"`
+
 	Properties optional.Optional[model.ConfiguredWorkerPoolProperties] `json:"properties,omitzero"`
 }
 
@@ -85,7 +92,9 @@ type WorkRequirementDashboardSummary struct {
 }
 
 type WorkRequirementSearch struct {
-	Namespace         optional.Optional[string]              `json:"namespace,omitzero"`
+	// Deprecated: Do not use.
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
 	Namespaces        []string                               `json:"namespaces,omitempty"`
 	Name              optional.Optional[string]              `json:"name,omitzero"`
 	Tag               optional.Optional[string]              `json:"tag,omitzero"`
@@ -100,17 +109,37 @@ type WorkRequirementSearch struct {
 // Provides a summary of a WorkRequirement including the ID that can be used to retrieve the full
 // object.
 type WorkRequirementSummary struct {
-	Id                 optional.Optional[string]                      `json:"id,omitzero"`
-	Namespace          optional.Optional[string]                      `json:"namespace,omitzero"`
-	Name               optional.Optional[string]                      `json:"name,omitzero"`
-	Tag                optional.Optional[string]                      `json:"tag,omitzero"`
-	CreatedTime        optional.Optional[time.Time]                   `json:"createdTime,omitzero"`
-	StatusChangedTime  optional.Optional[time.Time]                   `json:"statusChangedTime,omitzero"`
-	Priority           float64                                        `json:"priority"`
-	CompletedTaskCount int                                            `json:"completedTaskCount"`
-	TotalTaskCount     int                                            `json:"totalTaskCount"`
-	Status             optional.Optional[model.WorkRequirementStatus] `json:"status,omitzero"`
-	Healthy            bool                                           `json:"healthy"`
+	Id optional.Optional[string] `json:"id,omitzero"`
+
+	// The user allocated namespace used to group work requirements and other objects together.
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
+	// The user allocated name used to uniquely identify the work requirement within its namespace.
+	Name optional.Optional[string] `json:"name,omitzero"`
+
+	Tag optional.Optional[string] `json:"tag,omitzero"`
+
+	// The date and time when the work requirement was first submitted to YellowDog Scheduler.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero"`
+
+	// The date and time when the status last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero"`
+
+	// The priority of the work requirement.
+	Priority float64 `json:"priority"`
+
+	// The count of successfully completed tasks in the work requirement.
+	CompletedTaskCount int `json:"completedTaskCount"`
+
+	// The total count of tasks in the work requirement.
+	TotalTaskCount int `json:"totalTaskCount"`
+
+	// The status of the work requirement.
+	Status optional.Optional[model.WorkRequirementStatus] `json:"status,omitzero"`
+
+	// Indicates if the work requirement is healthy. If false then tasks may have failed or task groups
+	// may be starved.
+	Healthy bool `json:"healthy"`
 }
 
 type WorkerPoolDashboardSummary struct {
@@ -119,7 +148,9 @@ type WorkerPoolDashboardSummary struct {
 }
 
 type WorkerPoolSearch struct {
-	Namespace     optional.Optional[string]              `json:"namespace,omitzero"`
+	// Deprecated: Do not use.
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
 	Namespaces    []string                               `json:"namespaces,omitempty"`
 	Name          optional.Optional[string]              `json:"name,omitzero"`
 	Type          optional.Optional[string]              `json:"type,omitzero"`
@@ -132,17 +163,44 @@ type WorkerPoolSearch struct {
 
 // Provides a summary of a WorkerPool including the ID that can be used to retrieve the full object.
 type WorkerPoolSummary struct {
-	Id                    optional.Optional[string]                 `json:"id,omitzero"`
-	Name                  optional.Optional[string]                 `json:"name,omitzero"`
-	Namespace             optional.Optional[string]                 `json:"namespace,omitzero"`
-	Type                  optional.Optional[string]                 `json:"type,omitzero"`
-	RegisteredNodeCount   int                                       `json:"registeredNodeCount"`
-	RegisteredWorkerCount int                                       `json:"registeredWorkerCount"`
-	ClaimedWorkerCount    int                                       `json:"claimedWorkerCount"`
-	WorkingWorkerCount    int                                       `json:"workingWorkerCount"`
-	Status                optional.Optional[model.WorkerPoolStatus] `json:"status,omitzero"`
-	CreatedTime           optional.Optional[time.Time]              `json:"createdTime,omitzero"`
-	StatusChangedTime     optional.Optional[time.Time]              `json:"statusChangedTime,omitzero"`
-	Healthy               bool                                      `json:"healthy"`
-	ProvisioningPriority  float64                                   `json:"provisioningPriority"`
+	Id optional.Optional[string] `json:"id,omitzero"`
+
+	// The name used to uniquely identify the worker pool.
+	Name optional.Optional[string] `json:"name,omitzero"`
+
+	// The namespace that the worker pool is associated with
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
+	// The type of the worker pool.
+	Type optional.Optional[string] `json:"type,omitzero"`
+
+	// The count of nodes that have registered with the worker pool.
+	RegisteredNodeCount int `json:"registeredNodeCount"`
+
+	// The count of workers that have registered with the worker pool.
+	RegisteredWorkerCount int `json:"registeredWorkerCount"`
+
+	// The count of workers within the worker pool that have been claimed by a task group.
+	ClaimedWorkerCount int `json:"claimedWorkerCount"`
+
+	// The count of workers within the worker pool that have status RUNNING. These workers are claimed
+	// but may be idle.
+	WorkingWorkerCount int `json:"workingWorkerCount"`
+
+	// The status of the worker pool.
+	Status optional.Optional[model.WorkerPoolStatus] `json:"status,omitzero"`
+
+	// The date and time when the worker pool was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero"`
+
+	// The date and time when the worker pool status was last updated
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero"`
+
+	// Indicates if the worker pool is healthy. If false then workers may be late or lost, or a node's
+	// action queue may have failed.
+	Healthy bool `json:"healthy"`
+
+	// The provisioning priority of a provisioned worker pool, which orders the worker pools to upscale
+	// for the same demand, highest first. Always 0 for a configured worker pool, which is not upscaled.
+	ProvisioningPriority float64 `json:"provisioningPriority"`
 }

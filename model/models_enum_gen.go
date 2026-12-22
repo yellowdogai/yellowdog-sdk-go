@@ -5,57 +5,109 @@ package model
 type Currency string
 
 const (
+	// UAE Dirham
 	CurrencyAed Currency = "AED"
+	// Argentinian Peso
 	CurrencyArs Currency = "ARS"
+	// Australian Dollar
 	CurrencyAud Currency = "AUD"
+	// Bangladeshi Taka
 	CurrencyBdt Currency = "BDT"
+	// Bulgarian Lev
 	CurrencyBgn Currency = "BGN"
+	// Bahraini Dinar
 	CurrencyBhd Currency = "BHD"
+	// Brazilian Real
 	CurrencyBrl Currency = "BRL"
+	// Bahamian Dollar
 	CurrencyBsd Currency = "BSD"
+	// Canadian Dollar
 	CurrencyCad Currency = "CAD"
+	// Swiss Frank
 	CurrencyChf Currency = "CHF"
+	// Chilean Peso
 	CurrencyClp Currency = "CLP"
+	// Chinese Yuan
 	CurrencyCny Currency = "CNY"
+	// Colombian Peso
 	CurrencyCop Currency = "COP"
+	// Costa Rican Colon
 	CurrencyCrc Currency = "CRC"
+	// Czech Koruna
 	CurrencyCzk Currency = "CZK"
+	// Danish Krone
 	CurrencyDkk Currency = "DKK"
+	// Egyptian Pound
 	CurrencyEgp Currency = "EGP"
+	// Euro
 	CurrencyEur Currency = "EUR"
+	// British Pound
 	CurrencyGbp Currency = "GBP"
+	// Hungarian Forint
 	CurrencyHuf Currency = "HUF"
+	// Hong Kong Dollar
 	CurrencyHkd Currency = "HKD"
+	// Croatian Kuna
 	CurrencyHrk Currency = "HRK"
+	// Indonesian Rupiah
 	CurrencyIdr Currency = "IDR"
+	// Israeli New Shekel
 	CurrencyIls Currency = "ILS"
+	// Indian Rupee
 	CurrencyInr Currency = "INR"
+	// Icelandic Krona
 	CurrencyIsk Currency = "ISK"
+	// Japanese Yen
 	CurrencyJpy Currency = "JPY"
+	// South Korean Won
 	CurrencyKrw Currency = "KRW"
+	// Kuwaiti Dinar
 	CurrencyKwd Currency = "KWD"
+	// Moroccan Dirham
 	CurrencyMad Currency = "MAD"
+	// Norwegian Krone
 	CurrencyNok Currency = "NOK"
+	// New Zealand Dollar
 	CurrencyNzd Currency = "NZD"
+	// Mexican Peso
 	CurrencyMxn Currency = "MXN"
+	// Malaysian Ringgit
 	CurrencyMyr Currency = "MYR"
+	// Peruvian Sol
 	CurrencyPen Currency = "PEN"
+	// Philippine Peso
 	CurrencyPhp Currency = "PHP"
+	// Pakistani Rupee
 	CurrencyPkr Currency = "PKR"
+	// Poland Zloty
 	CurrencyPln Currency = "PLN"
+	// Qatari Rial
 	CurrencyQar Currency = "QAR"
+	// Romanian Leu
 	CurrencyRon Currency = "RON"
+	// Serbian Dinar
 	CurrencyRsd Currency = "RSD"
+	// Russian Ruble
 	CurrencyRub Currency = "RUB"
+	// Saudi Riyal
 	CurrencySar Currency = "SAR"
+	// Swedish Krone
 	CurrencySek Currency = "SEK"
+	// Singapore Dollar
 	CurrencySgd Currency = "SGD"
+	// Thai Baht
 	CurrencyThb Currency = "THB"
+	// Turkish Lira
 	CurrencyTry Currency = "TRY"
+	// Trinidad & Tobago Dollar
 	CurrencyTtd Currency = "TTD"
+	// Taiwan Dollar
 	CurrencyTwd Currency = "TWD"
+	// US Dollar
 	CurrencyUsd Currency = "USD"
+	// Vietnamese Dong
 	CurrencyVnd Currency = "VND"
+	// South African Rand
 	CurrencyZar Currency = "ZAR"
 )
 
@@ -122,9 +174,12 @@ func (v AttributeSourceType) Prefix() string {
 type CredentialAvailability string
 
 const (
-	CredentialAvailabilityAll     CredentialAvailability = "ALL"
+	// All credentials named in the sources in the Compute Requirement are available
+	CredentialAvailabilityAll CredentialAvailability = "ALL"
+	// Some of the credentials named in the sources in the Compute Requirement are available
 	CredentialAvailabilityPartial CredentialAvailability = "PARTIAL"
-	CredentialAvailabilityNone    CredentialAvailability = "NONE"
+	// None of the credentials named in the sources in the Compute Requirement are available
+	CredentialAvailabilityNone CredentialAvailability = "NONE"
 )
 
 type SortDirection string
@@ -138,7 +193,10 @@ const (
 type AllowanceLimitEnforcement string
 
 const (
+	// Existing operations will not be terminated but new operations will be disallowed
 	AllowanceLimitEnforcementSoft AllowanceLimitEnforcement = "SOFT"
+	// Existing operations will be terminated, possibly after a grace period, and new operations will be
+	// disallowed
 	AllowanceLimitEnforcementHard AllowanceLimitEnforcement = "HARD"
 )
 
@@ -146,8 +204,11 @@ const (
 type AllowanceResetType string
 
 const (
-	AllowanceResetTypeNone   AllowanceResetType = "NONE"
-	AllowanceResetTypeDays   AllowanceResetType = "DAYS"
+	// The allowance does not reset
+	AllowanceResetTypeNone AllowanceResetType = "NONE"
+	// The allowance resets after a configured number of days
+	AllowanceResetTypeDays AllowanceResetType = "DAYS"
+	// The allowance resets after a configured number of months
 	AllowanceResetTypeMonths AllowanceResetType = "MONTHS"
 )
 
@@ -172,28 +233,46 @@ const (
 type AwsFleetOnDemandAllocationStrategy string
 
 const (
-	AwsFleetOnDemandAllocationStrategyLowestPrice      AwsFleetOnDemandAllocationStrategy = "LOWEST_PRICE"
+	// AWS EC2 Fleet will use price to determine the order, launching the lowest price first. This is
+	// the default strategy.
+	AwsFleetOnDemandAllocationStrategyLowestPrice AwsFleetOnDemandAllocationStrategy = "LOWEST_PRICE"
+	// AWS EC2 Fleet will use the priority that YellowDog Compute assigns based on the order of the
+	// instanceOverrides in the AwsFleetComputeSource, launching in the order specified.
 	AwsFleetOnDemandAllocationStrategyOrderPrioritized AwsFleetOnDemandAllocationStrategy = "ORDER_PRIORITIZED"
 )
 
 type AwsFleetPurchaseOption string
 
 const (
+	// AWS EC2 Fleet will use both On-Demand and Spot instances but prefer On-Demand instances.
 	AwsFleetPurchaseOptionOnDemandThenSpot AwsFleetPurchaseOption = "ON_DEMAND_THEN_SPOT"
+	// AWS EC2 Fleet will use both Spot and On-Demand instances but prefer Spot instances.
 	AwsFleetPurchaseOptionSpotThenOnDemand AwsFleetPurchaseOption = "SPOT_THEN_ON_DEMAND"
-	AwsFleetPurchaseOptionOnDemandOnly     AwsFleetPurchaseOption = "ON_DEMAND_ONLY"
-	AwsFleetPurchaseOptionSpotOnly         AwsFleetPurchaseOption = "SPOT_ONLY"
-	AwsFleetPurchaseOptionCapacityBlock    AwsFleetPurchaseOption = "CAPACITY_BLOCK"
+	// AWS EC2 Fleet will only use On-Demand instances.
+	AwsFleetPurchaseOptionOnDemandOnly AwsFleetPurchaseOption = "ON_DEMAND_ONLY"
+	// AWS EC2 Fleet will only use Spot instances.
+	AwsFleetPurchaseOptionSpotOnly AwsFleetPurchaseOption = "SPOT_ONLY"
+	// AWS EC2 Fleet will only use instances within a Capacity Block.
+	AwsFleetPurchaseOptionCapacityBlock AwsFleetPurchaseOption = "CAPACITY_BLOCK"
 )
 
 type AwsFleetSpotAllocationStrategy string
 
 const (
-	AwsFleetSpotAllocationStrategyLowestPrice                       AwsFleetSpotAllocationStrategy = "LOWEST_PRICE"
-	AwsFleetSpotAllocationStrategyDiversified                       AwsFleetSpotAllocationStrategy = "DIVERSIFIED"
-	AwsFleetSpotAllocationStrategyCapacityOptimized                 AwsFleetSpotAllocationStrategy = "CAPACITY_OPTIMIZED"
+	// AWS EC2 Fleet will launch instances from the Spot instance pools with the lowest price. This is
+	// the default strategy.
+	AwsFleetSpotAllocationStrategyLowestPrice AwsFleetSpotAllocationStrategy = "LOWEST_PRICE"
+	// AWS EC2 Fleet will launch Spot instances distributed across all Spot capacity pools.
+	AwsFleetSpotAllocationStrategyDiversified AwsFleetSpotAllocationStrategy = "DIVERSIFIED"
+	// AWS EC2 Fleet will launch instances from Spot instance pools with optimal capacity for the number
+	// of instances that are launching.
+	AwsFleetSpotAllocationStrategyCapacityOptimized AwsFleetSpotAllocationStrategy = "CAPACITY_OPTIMIZED"
+	// AWS EC2 Fleet will launch instances optimizing for capacity first, but honor priority based on
+	// the order of the instanceOverrides in the AwsFleetComputeSource on a best-effort basis.
 	AwsFleetSpotAllocationStrategyCapacityOptimizedOrderPrioritized AwsFleetSpotAllocationStrategy = "CAPACITY_OPTIMIZED_ORDER_PRIORITIZED"
-	AwsFleetSpotAllocationStrategyPriceCapacityOptimized            AwsFleetSpotAllocationStrategy = "PRICE_CAPACITY_OPTIMIZED"
+	// AWS EC2 Fleet will launch instances from the lowest price pool that has the highest available
+	// capacity and lowest chance of interruption.
+	AwsFleetSpotAllocationStrategyPriceCapacityOptimized AwsFleetSpotAllocationStrategy = "PRICE_CAPACITY_OPTIMIZED"
 )
 
 type AwsNetworkInterfaceType string
@@ -220,10 +299,15 @@ func (v AwsNetworkInterfaceType) Code() string {
 type CloudProvider string
 
 const (
-	CloudProviderAws       CloudProvider = "AWS"
-	CloudProviderGoogle    CloudProvider = "GOOGLE"
-	CloudProviderAzure     CloudProvider = "AZURE"
-	CloudProviderOci       CloudProvider = "OCI"
+	// Amazon Web Services (AWS)
+	CloudProviderAws CloudProvider = "AWS"
+	// Google Cloud
+	CloudProviderGoogle CloudProvider = "GOOGLE"
+	// Microsoft Azure
+	CloudProviderAzure CloudProvider = "AZURE"
+	// Oracle Cloud Infrastructure
+	CloudProviderOci CloudProvider = "OCI"
+	// Indicates that the source of compute is not cloud-based, but is on-premise.
 	CloudProviderOnPremise CloudProvider = "ON_PREMISE"
 )
 
@@ -265,14 +349,33 @@ const (
 type ComputeRequirementStatus string
 
 const (
-	ComputeRequirementStatusNew          ComputeRequirementStatus = "NEW"
+	// The compute requirement has been created and submitted to YellowDog Compute.
+	ComputeRequirementStatusNew ComputeRequirementStatus = "NEW"
+	// YellowDog Compute is in the process of provisioning computer machine instances to meet the
+	// requirement. The requirement will remain in PROVISIONING state until none of the newly
+	// provisioned instances are PENDING or UNKNOWN, after which it becomes RUNNING. If no new instances
+	// could be provisioned, the requirement becomes RUNNING immediately.
 	ComputeRequirementStatusProvisioning ComputeRequirementStatus = "PROVISIONING"
-	ComputeRequirementStatusStarting     ComputeRequirementStatus = "STARTING"
-	ComputeRequirementStatusRunning      ComputeRequirementStatus = "RUNNING"
-	ComputeRequirementStatusStopping     ComputeRequirementStatus = "STOPPING"
-	ComputeRequirementStatusStopped      ComputeRequirementStatus = "STOPPED"
-	ComputeRequirementStatusTerminating  ComputeRequirementStatus = "TERMINATING"
-	ComputeRequirementStatusTerminated   ComputeRequirementStatus = "TERMINATED"
+	// The instances provisioned for the requirement are being re-started after having been stopped.
+	// Some instances may already have started, however the requirement is still considered to be
+	// STARTING until all instances have started.
+	ComputeRequirementStatusStarting ComputeRequirementStatus = "STARTING"
+	// The instances provisioned for the requirement are running. Individual instances may be
+	// independently transitioned to other states but the requirement is still considered to be running.
+	ComputeRequirementStatusRunning ComputeRequirementStatus = "RUNNING"
+	// The instances provisioned for the requirement are being stopped. Some instances may already have
+	// stopped, however the requirement is still considered to be STOPPING until all instances have
+	// stopped.
+	ComputeRequirementStatusStopping ComputeRequirementStatus = "STOPPING"
+	// The instances provisioned for the requirement have stopped.
+	ComputeRequirementStatusStopped ComputeRequirementStatus = "STOPPED"
+	// The instances provisioned for the requirement are being terminated. Some instances may already be
+	// terminated, however the requirement is still considered to be TERMINATING until all instances
+	// have terminated.
+	ComputeRequirementStatusTerminating ComputeRequirementStatus = "TERMINATING"
+	// The instances provisioned for the requirement have been terminated. At this point the compute
+	// requirement may no longer be changed and is considered to be in a final state.
+	ComputeRequirementStatusTerminated ComputeRequirementStatus = "TERMINATED"
 )
 
 type ComputeSourceExhaustionStatus string
@@ -289,11 +392,20 @@ const (
 type ComputeSourceStatus string
 
 const (
-	ComputeSourceStatusNew      ComputeSourceStatus = "NEW"
+	// The compute source has been created and submitted to YellowDog Compute.
+	ComputeSourceStatusNew ComputeSourceStatus = "NEW"
+	// The compute source is either not providing any instances or any that have been provided are now
+	// terminated.
 	ComputeSourceStatusInactive ComputeSourceStatus = "INACTIVE"
-	ComputeSourceStatusActive   ComputeSourceStatus = "ACTIVE"
+	// The compute source is providing at least one instance that is not terminated.
+	ComputeSourceStatusActive ComputeSourceStatus = "ACTIVE"
+	// YellowDog Compute is currently updating its usage of the compute source. This could be
+	// provisioning or deprovisioning instances, or transitioning instances (stopping, starting,
+	// restarting, terminating)
 	ComputeSourceStatusUpdating ComputeSourceStatus = "UPDATING"
-	ComputeSourceStatusErrored  ComputeSourceStatus = "ERRORED"
+	// The last requested action performed by YellowDog Compute with this compute source resulted in an
+	// error.
+	ComputeSourceStatusErrored ComputeSourceStatus = "ERRORED"
 )
 
 type Feature string
@@ -320,7 +432,10 @@ func (v Feature) Title() string {
 type FlattenPath string
 
 const (
-	FlattenPathFileNameOnly         FlattenPath = "FILE_NAME_ONLY"
+	// Save the file to the working directory with just its file name.
+	FlattenPathFileNameOnly FlattenPath = "FILE_NAME_ONLY"
+	// Save the file to the working directory including directories in the output file name, separated
+	// by an underscore.
 	FlattenPathReplacePathSeperator FlattenPath = "REPLACE_PATH_SEPERATOR"
 )
 
@@ -328,7 +443,9 @@ const (
 type GceHostMaintenanceBehaviour string
 
 const (
-	GceHostMaintenanceBehaviourMigrate   GceHostMaintenanceBehaviour = "MIGRATE"
+	// Specifies that instances shall be live-migrated on a host maintenance event.
+	GceHostMaintenanceBehaviourMigrate GceHostMaintenanceBehaviour = "MIGRATE"
+	// Specifies that instances shall be stopped on a host maintenance event.
 	GceHostMaintenanceBehaviourTerminate GceHostMaintenanceBehaviour = "TERMINATE"
 )
 
@@ -377,20 +494,47 @@ func (v InstancePricing) DisplayName() string {
 
 // The preferred InstancePricing when running a TaskGroup. This affects upscaling and claiming.
 //
-// OnDemandOnly and SpotOnly are restrictive. They prevent using compute that is not On-Demand and
-// Spot respectively. These restrictions apply differently in upscaling and claiming. When
-// upscaling, the restriction applies to the WorkerPool as a whole — a pool mixing Spot and
-// On-Demand sources is not eligible. When claiming, the restriction applies per Worker — a worker
-// in a mixed pool is still eligible if it individually satisfies the pricing requirement.
+// InstancePricingPreferenceOnDemandOnly and InstancePricingPreferenceSpotOnly are restrictive. They
+// prevent using compute that is not On-Demand and Spot respectively. These restrictions apply
+// differently in upscaling and claiming. When upscaling, the restriction applies to the WorkerPool
+// as a whole — a pool mixing Spot and On-Demand sources is not eligible. When claiming, the
+// restriction applies per Worker — a worker in a mixed pool is still eligible if it individually
+// satisfies the pricing requirement.
 //
-// OnDemandThenSpot and SpotThenOnDemand alter the priority of WorkerPools when upscaling, and of
-// Workers when claiming.
+// InstancePricingPreferenceOnDemandThenSpot and InstancePricingPreferenceSpotThenOnDemand alter the
+// priority of WorkerPools when upscaling, and of Workers when claiming.
 type InstancePricingPreference string
 
 const (
-	InstancePricingPreferenceOnDemandOnly     InstancePricingPreference = "ON_DEMAND_ONLY"
-	InstancePricingPreferenceSpotOnly         InstancePricingPreference = "SPOT_ONLY"
+	// When upscaling, only WorkerPools that exclusively provision On-Demand compute. When claiming,
+	// only use Workers running on On-Demand compute.
+	InstancePricingPreferenceOnDemandOnly InstancePricingPreference = "ON_DEMAND_ONLY"
+	// When upscaling, only WorkerPools that exclusively provision Spot compute. When claiming, only use
+	// Workers running on Spot compute.
+	InstancePricingPreferenceSpotOnly InstancePricingPreference = "SPOT_ONLY"
+	// When upscaling, order WorkerPools by those that:
+	//
+	//   - Only create On-Demand compute
+	//   - Create On-Demand and Spot compute
+	//   - Only create Spot compute
+	//
+	// When claiming, order Workers by those running on:
+	//
+	//   - On-Demand compute
+	//   - Spot compute
+	//   - Configured compute
 	InstancePricingPreferenceOnDemandThenSpot InstancePricingPreference = "ON_DEMAND_THEN_SPOT"
+	// When upscaling, order WorkerPools by those that:
+	//
+	//   - Only create Spot compute
+	//   - Create On-Demand and Spot compute
+	//   - Only create On-Demand compute
+	//
+	// When claiming, order Workers by those running on:
+	//
+	//   - Spot compute
+	//   - On-Demand compute
+	//   - Configured compute
 	InstancePricingPreferenceSpotThenOnDemand InstancePricingPreference = "SPOT_THEN_ON_DEMAND"
 )
 
@@ -398,14 +542,24 @@ const (
 type InstanceStatus string
 
 const (
-	InstanceStatusPending     InstanceStatus = "PENDING"
-	InstanceStatusRunning     InstanceStatus = "RUNNING"
-	InstanceStatusStopping    InstanceStatus = "STOPPING"
-	InstanceStatusStopped     InstanceStatus = "STOPPED"
+	// The instance is in the process of being provisioned, or rebooted.
+	InstanceStatusPending InstanceStatus = "PENDING"
+	// The instance is running.
+	InstanceStatusRunning InstanceStatus = "RUNNING"
+	// The instance is in the process of being stopped.
+	InstanceStatusStopping InstanceStatus = "STOPPING"
+	// The instance has been stopped.
+	InstanceStatusStopped InstanceStatus = "STOPPED"
+	// The instance is in the process of being terminated.
 	InstanceStatusTerminating InstanceStatus = "TERMINATING"
-	InstanceStatusTerminated  InstanceStatus = "TERMINATED"
+	// The instance has been terminated and can no longer be used.
+	InstanceStatusTerminated InstanceStatus = "TERMINATED"
+	// The instance is unavailable due to a process external to YellowDog e.g. creating an image or
+	// repairing the instance.
 	InstanceStatusUnavailable InstanceStatus = "UNAVAILABLE"
-	InstanceStatusUnknown     InstanceStatus = "UNKNOWN"
+	// The status of the instance is unknown. The instance can be restarted to try to recover or
+	// terminated.
+	InstanceStatusUnknown InstanceStatus = "UNKNOWN"
 )
 
 func (v InstanceStatus) Alive() bool {
@@ -430,18 +584,28 @@ const (
 type NodeActionQueueStatus string
 
 const (
-	NodeActionQueueStatusEmpty     NodeActionQueueStatus = "EMPTY"
-	NodeActionQueueStatusWaiting   NodeActionQueueStatus = "WAITING"
+	// No actions are waiting for the node to execute.
+	NodeActionQueueStatusEmpty NodeActionQueueStatus = "EMPTY"
+	// Actions are waiting for the node to retrieve and execute.
+	NodeActionQueueStatusWaiting NodeActionQueueStatus = "WAITING"
+	// Actions are currently being executed by the node.
 	NodeActionQueueStatusExecuting NodeActionQueueStatus = "EXECUTING"
-	NodeActionQueueStatusFailed    NodeActionQueueStatus = "FAILED"
+	// The node has failed to execute an action and the queue is stopped.
+	NodeActionQueueStatusFailed NodeActionQueueStatus = "FAILED"
 )
 
 type NodeEvent string
 
 const (
+	// The initial provision of worker pool nodes has completed and nodes have registered (and been
+	// identified if node types are configured)
 	NodeEventStartupNodesAdded NodeEvent = "STARTUP_NODES_ADDED"
-	NodeEventNodesAdded        NodeEvent = "NODES_ADDED"
-	NodeEventNodesRemoved      NodeEvent = "NODES_REMOVED"
+	// Nodes have registered (and been identified if node types are configured) after the
+	// NodeEventStartupNodesAdded event has been raised.
+	NodeEventNodesAdded NodeEvent = "NODES_ADDED"
+	// Nodes have been removed (shut down, deregistered, terminated or lost) after the
+	// NodeEventStartupNodesAdded event has been raised.
+	NodeEventNodesRemoved NodeEvent = "NODES_REMOVED"
 )
 
 type NodeIdFilter string
@@ -461,11 +625,16 @@ const (
 type NodeStatus string
 
 const (
-	NodeStatusRunning      NodeStatus = "RUNNING"
-	NodeStatusLate         NodeStatus = "LATE"
-	NodeStatusLost         NodeStatus = "LOST"
+	// The node is running and its heartbeat is being received.
+	NodeStatusRunning NodeStatus = "RUNNING"
+	// The node's heartbeat is late.
+	NodeStatusLate NodeStatus = "LATE"
+	// The node's heartbeat has not been received for long enough that it is considered lost.
+	NodeStatusLost NodeStatus = "LOST"
+	// The node has been deregistered from the worker pool.
 	NodeStatusDeregistered NodeStatus = "DEREGISTERED"
-	NodeStatusTerminated   NodeStatus = "TERMINATED"
+	// The node has been terminated.
+	NodeStatusTerminated NodeStatus = "TERMINATED"
 )
 
 // Active returns true, if the status indicates the node is active; otherwise, false.
@@ -667,15 +836,31 @@ const (
 type TaskGroupStatus string
 
 const (
-	TaskGroupStatusPending    TaskGroupStatus = "PENDING"
-	TaskGroupStatusRunning    TaskGroupStatus = "RUNNING"
-	TaskGroupStatusHeld       TaskGroupStatus = "HELD"
-	TaskGroupStatusFinishing  TaskGroupStatus = "FINISHING"
-	TaskGroupStatusCompleted  TaskGroupStatus = "COMPLETED"
-	TaskGroupStatusFailing    TaskGroupStatus = "FAILING"
-	TaskGroupStatusFailed     TaskGroupStatus = "FAILED"
+	// The task group is waiting for the task groups it depends on to complete.
+	TaskGroupStatusPending TaskGroupStatus = "PENDING"
+	// The task group can execute tasks, on Workers as they are claimed for it.
+	TaskGroupStatusRunning TaskGroupStatus = "RUNNING"
+	// The task group parent work requirement has been held by the user such that no further tasks are
+	// executed. Resources (e.g. Workers) will be released The task group will remain in HELD state
+	// until the user reactivates the parent work requirement.
+	TaskGroupStatusHeld TaskGroupStatus = "HELD"
+	// The task group is waiting for all tasks to finish, no further tasks can be added. minWorkers is
+	// no longer enforced to allow all workers to be released as tasks finish.
+	TaskGroupStatusFinishing TaskGroupStatus = "FINISHING"
+	// All tasks within the task group have finished and none have failed.
+	TaskGroupStatusCompleted TaskGroupStatus = "COMPLETED"
+	// At least one task in the task group has failed, or a task group it depends on has failed, and the
+	// task group is in the process of discarding any outstanding tasks.
+	TaskGroupStatusFailing TaskGroupStatus = "FAILING"
+	// All tasks within the task group have finished but at least one has failed, or a task group it
+	// depends on has failed.
+	TaskGroupStatusFailed TaskGroupStatus = "FAILED"
+	// The parent work requirement is in the process of being cancelled, no further tasks will be
+	// executed.
 	TaskGroupStatusCancelling TaskGroupStatus = "CANCELLING"
-	TaskGroupStatusCancelled  TaskGroupStatus = "CANCELLED"
+	// The parent work requirement has been cancelled, no tasks are currently being executed or will be
+	// executed.
+	TaskGroupStatusCancelled TaskGroupStatus = "CANCELLED"
 )
 
 // Terminating returns true, if the status indicates the task group is approaching a terminal state;
@@ -712,17 +897,29 @@ func (v TaskGroupStatus) Active() bool {
 type TaskStatus string
 
 const (
-	TaskStatusPending     TaskStatus = "PENDING"
-	TaskStatusReady       TaskStatus = "READY"
-	TaskStatusAllocated   TaskStatus = "ALLOCATED"
+	// The task is waiting for resources to be verified.
+	TaskStatusPending TaskStatus = "PENDING"
+	// The task is ready to be allocated and executed.
+	TaskStatusReady TaskStatus = "READY"
+	// The task has been allocated to a worker to be executed.
+	TaskStatusAllocated TaskStatus = "ALLOCATED"
+	// The task inputs are being downloaded by its allocated worker.
 	TaskStatusDownloading TaskStatus = "DOWNLOADING"
-	TaskStatusExecuting   TaskStatus = "EXECUTING"
-	TaskStatusUploading   TaskStatus = "UPLOADING"
-	TaskStatusCompleted   TaskStatus = "COMPLETED"
-	TaskStatusFailed      TaskStatus = "FAILED"
-	TaskStatusAborted     TaskStatus = "ABORTED"
-	TaskStatusCancelled   TaskStatus = "CANCELLED"
-	TaskStatusDiscarded   TaskStatus = "DISCARDED"
+	// The task is being executed by its allocated worker.
+	TaskStatusExecuting TaskStatus = "EXECUTING"
+	// The task outputs are being uploaded by its allocated worker.
+	TaskStatusUploading TaskStatus = "UPLOADING"
+	// The task has been completed.
+	TaskStatusCompleted TaskStatus = "COMPLETED"
+	// The task has failed.
+	TaskStatusFailed TaskStatus = "FAILED"
+	// The task has been aborted whilst in progress.
+	TaskStatusAborted TaskStatus = "ABORTED"
+	// The task has been cancelled by the user.
+	TaskStatusCancelled TaskStatus = "CANCELLED"
+	// The task will not be allocated as its task group has finished.
+	TaskStatusDiscarded TaskStatus = "DISCARDED"
+	// The task has been (or will imminently be) resubmitted to a different TaskGroup
 	TaskStatusResubmitted TaskStatus = "RESUBMITTED"
 )
 
@@ -761,13 +958,22 @@ func (v TaskStatus) Finished() bool {
 type WorkRequirementStatus string
 
 const (
-	WorkRequirementStatusRunning    WorkRequirementStatus = "RUNNING"
-	WorkRequirementStatusHeld       WorkRequirementStatus = "HELD"
-	WorkRequirementStatusFinishing  WorkRequirementStatus = "FINISHING"
-	WorkRequirementStatusCompleted  WorkRequirementStatus = "COMPLETED"
-	WorkRequirementStatusFailed     WorkRequirementStatus = "FAILED"
+	// The work requirement is in progress and its tasks can be executed.
+	WorkRequirementStatusRunning WorkRequirementStatus = "RUNNING"
+	// The work requirement has been held by the user and no further tasks will be executed until it is
+	// resumed. Task group resources (e.g. Workers) will be released.
+	WorkRequirementStatusHeld WorkRequirementStatus = "HELD"
+	// The work requirement is waiting for all tasks to finish, no further tasks can be added.
+	WorkRequirementStatusFinishing WorkRequirementStatus = "FINISHING"
+	// All task groups in the work requirement have been completed.
+	WorkRequirementStatusCompleted WorkRequirementStatus = "COMPLETED"
+	// All task groups in the work requirement have been finished but at least one has failed.
+	WorkRequirementStatusFailed WorkRequirementStatus = "FAILED"
+	// The work requirement is in the process of cancelling, once no task groups are currently executing
+	// the status will become CANCELLED.
 	WorkRequirementStatusCancelling WorkRequirementStatus = "CANCELLING"
-	WorkRequirementStatusCancelled  WorkRequirementStatus = "CANCELLED"
+	// The work requirement has been explicitly cancelled by the user.
+	WorkRequirementStatusCancelled WorkRequirementStatus = "CANCELLED"
 )
 
 // Finished returns true, if the status indicates the work requirement is finished; otherwise,
@@ -784,9 +990,13 @@ func (v WorkRequirementStatus) Finished() bool {
 type WorkerAction string
 
 const (
-	WorkerActionDoTask   WorkerAction = "DO_TASK"
-	WorkerActionSleep    WorkerAction = "SLEEP"
-	WorkerActionStop     WorkerAction = "STOP"
+	// The worker has been instructed to execute a Task
+	WorkerActionDoTask WorkerAction = "DO_TASK"
+	// The worker has been instructed to sleep for a specified period of time. No longer used.
+	WorkerActionSleep WorkerAction = "SLEEP"
+	// The worker has been instructed to stop
+	WorkerActionStop WorkerAction = "STOP"
+	// The worker has been instructed to shutdown. No longer used.
 	WorkerActionShutdown WorkerAction = "SHUTDOWN"
 )
 
@@ -794,13 +1004,24 @@ const (
 type WorkerPoolStatus string
 
 const (
-	WorkerPoolStatusPending     WorkerPoolStatus = "PENDING"
+	// The worker pool has just started, or just finished configuring its nodes. It becomes EMPTY, IDLE
+	// or RUNNING shortly afterwards, depending on its workers.
+	WorkerPoolStatusPending WorkerPoolStatus = "PENDING"
+	// The nodes in the worker pool are being identified and their node types are being set.
 	WorkerPoolStatusConfiguring WorkerPoolStatus = "CONFIGURING"
-	WorkerPoolStatusEmpty       WorkerPoolStatus = "EMPTY"
-	WorkerPoolStatusIdle        WorkerPoolStatus = "IDLE"
-	WorkerPoolStatusRunning     WorkerPoolStatus = "RUNNING"
-	WorkerPoolStatusShutdown    WorkerPoolStatus = "SHUTDOWN"
-	WorkerPoolStatusTerminated  WorkerPoolStatus = "TERMINATED"
+	// The worker pool has no available workers, for example because none have registered yet or all
+	// have been lost.
+	WorkerPoolStatusEmpty WorkerPoolStatus = "EMPTY"
+	// The worker pool has registered workers but none are currently claimed.
+	WorkerPoolStatusIdle WorkerPoolStatus = "IDLE"
+	// One or more workers are claimed.
+	WorkerPoolStatusRunning WorkerPoolStatus = "RUNNING"
+	// The worker pool is shut down and its nodes are instructed to shut down.
+	WorkerPoolStatusShutdown WorkerPoolStatus = "SHUTDOWN"
+	// The worker pool is terminated and the associated compute requirement is terminated (provisioned
+	// worker pool) or all its nodes have become inactive, including any that have been lost (configured
+	// worker pool).
+	WorkerPoolStatusTerminated WorkerPoolStatus = "TERMINATED"
 )
 
 // Available returns true, if the status indicates the pool is currently available (i.e. its workers
@@ -828,15 +1049,33 @@ func (v WorkerPoolStatus) Finished() bool {
 type WorkerStatus string
 
 const (
-	WorkerStatusDoingTask       WorkerStatus = "DOING_TASK"
-	WorkerStatusSleeping        WorkerStatus = "SLEEPING"
-	WorkerStatusStopped         WorkerStatus = "STOPPED"
-	WorkerStatusStarting        WorkerStatus = "STARTING"
+	// The Worker has been instructed to execute a task.
+	//
+	// Deprecated: only used by single allocation
+	WorkerStatusDoingTask WorkerStatus = "DOING_TASK"
+	// The Worker is claimed by a task group but has been instructed to sleep as no tasks are READY for
+	// it.
+	//
+	// Deprecated: only used by single allocation
+	WorkerStatusSleeping WorkerStatus = "SLEEPING"
+	// The Worker is not claimed and has been instructed to stop.
+	WorkerStatusStopped WorkerStatus = "STOPPED"
+	// The Worker has become claimed and the Agent has been instructed to start the Worker.
+	WorkerStatusStarting WorkerStatus = "STARTING"
+	// The Worker has become claimed for batch allocation. Its status is now monitored locally to the
+	// node.
+	//
+	// Deprecated: the value WorkerStatusRunning is now used instead.
 	WorkerStatusBatchAllocation WorkerStatus = "BATCH_ALLOCATION"
-	WorkerStatusLate            WorkerStatus = "LATE"
-	WorkerStatusLost            WorkerStatus = "LOST"
-	WorkerStatusRunning         WorkerStatus = "RUNNING"
-	WorkerStatusShutdown        WorkerStatus = "SHUTDOWN"
+	// The Worker's heartbeat is late.
+	WorkerStatusLate WorkerStatus = "LATE"
+	// The Worker's heartbeat has not been received for long enough that the Worker is considered to
+	// have been lost.
+	WorkerStatusLost WorkerStatus = "LOST"
+	// The Worker has become claimed. Its status is now monitored locally to the node.
+	WorkerStatusRunning WorkerStatus = "RUNNING"
+	// The Worker has been instructed to shut down. No longer used.
+	WorkerStatusShutdown WorkerStatus = "SHUTDOWN"
 )
 
 // Available returns true, if the status indicates the Worker is currently available; otherwise,

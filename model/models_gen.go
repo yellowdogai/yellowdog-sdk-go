@@ -15,11 +15,16 @@ type ApiKey struct {
 // Holds the Role ARN and External ID required to allow YellowDog Platform to assume an assigned
 // role in an external AWS account.
 type AwsAccountRoleCredential struct {
-	Name            string                       `json:"name"`
-	Description     optional.Optional[string]    `json:"description,omitzero"`
-	ExternalRoleArn string                       `json:"externalRoleArn"`
-	ExternalId      string                       `json:"externalId"`
-	ExpiryTime      optional.Optional[time.Time] `json:"expiryTime,omitzero"`
+	Name        string                    `json:"name"`
+	Description optional.Optional[string] `json:"description,omitzero"`
+
+	// The ARN of the IAM role in the external account.
+	ExternalRoleArn string `json:"externalRoleArn"`
+
+	// The external ID required to assume the external role.
+	ExternalId string `json:"externalId"`
+
+	ExpiryTime optional.Optional[time.Time] `json:"expiryTime,omitzero"`
 }
 
 func (a *AwsAccountRoleCredential) GetName() string { return a.Name }
@@ -27,67 +32,106 @@ func (a *AwsAccountRoleCredential) GetName() string { return a.Name }
 // Holds the Access Key ID and Secret Access Key which form a set of credentials for Amazon Web
 // Services (AWS).
 type AwsCredential struct {
-	Name            string                       `json:"name"`
-	Description     optional.Optional[string]    `json:"description,omitzero"`
-	AccessKeyId     string                       `json:"accessKeyId"`
-	SecretAccessKey string                       `json:"secretAccessKey"`
-	SessionToken    optional.Optional[string]    `json:"sessionToken,omitzero"`
-	ExpiryTime      optional.Optional[time.Time] `json:"expiryTime,omitzero"`
+	Name        string                    `json:"name"`
+	Description optional.Optional[string] `json:"description,omitzero"`
+
+	// The AWS Access Key ID
+	AccessKeyId string `json:"accessKeyId"`
+
+	// The AWS Secret Access Key
+	SecretAccessKey string `json:"secretAccessKey"`
+
+	// The AWS Session Token if this credential is temporary
+	SessionToken optional.Optional[string] `json:"sessionToken,omitzero"`
+
+	// The expiry time if this credential is temporary
+	ExpiryTime optional.Optional[time.Time] `json:"expiryTime,omitzero"`
 }
 
 func (a *AwsCredential) GetName() string { return a.Name }
 
 // Holds the properties that form a set of credentials for Microsoft Azure.
 type AzureClientCredential struct {
-	Name           string                    `json:"name"`
-	Description    optional.Optional[string] `json:"description,omitzero"`
-	ClientId       string                    `json:"clientId"`
-	TenantId       string                    `json:"tenantId"`
-	SubscriptionId string                    `json:"subscriptionId"`
-	Key            string                    `json:"key"`
+	Name        string                    `json:"name"`
+	Description optional.Optional[string] `json:"description,omitzero"`
+
+	// The Azure Client ID
+	ClientId string `json:"clientId"`
+
+	// The Azure Tenant ID
+	TenantId string `json:"tenantId"`
+
+	// The Azure Subscription ID
+	SubscriptionId string `json:"subscriptionId"`
+
+	// The Azure Key
+	Key string `json:"key"`
 }
 
 func (a *AzureClientCredential) GetName() string { return a.Name }
 
 // Holds an admin user name and password to be used for created instances in Microsoft Azure.
 type AzureInstanceCredential struct {
-	Name          string                    `json:"name"`
-	Description   optional.Optional[string] `json:"description,omitzero"`
-	AdminUsername string                    `json:"adminUsername"`
+	Name        string                    `json:"name"`
+	Description optional.Optional[string] `json:"description,omitzero"`
+
+	// The admin username
+	AdminUsername string `json:"adminUsername"`
+
+	// The admin password
 	AdminPassword optional.Optional[string] `json:"adminPassword,omitzero"`
 }
 
 func (a *AzureInstanceCredential) GetName() string { return a.Name }
 
 type AzureStorageCredential struct {
-	Name        string                       `json:"name"`
-	Description optional.Optional[string]    `json:"description,omitzero"`
-	AccountName string                       `json:"accountName"`
-	AccountKey  string                       `json:"accountKey"`
-	ExpiryTime  optional.Optional[time.Time] `json:"expiryTime,omitzero"`
+	Name        string                    `json:"name"`
+	Description optional.Optional[string] `json:"description,omitzero"`
+
+	// The Azure storage account name
+	AccountName string `json:"accountName"`
+
+	// The Azure storage account key
+	AccountKey string `json:"accountKey"`
+
+	ExpiryTime optional.Optional[time.Time] `json:"expiryTime,omitzero"`
 }
 
 func (a *AzureStorageCredential) GetName() string { return a.Name }
 
 type GoogleCloudCredential struct {
-	Name                  string                       `json:"name"`
-	Description           optional.Optional[string]    `json:"description,omitzero"`
-	ServiceAccountKeyJson string                       `json:"serviceAccountKeyJson"`
-	ExpiryTime            optional.Optional[time.Time] `json:"expiryTime,omitzero"`
+	Name        string                    `json:"name"`
+	Description optional.Optional[string] `json:"description,omitzero"`
+
+	// The Google Cloud service account key JSON text
+	ServiceAccountKeyJson string `json:"serviceAccountKeyJson"`
+
+	ExpiryTime optional.Optional[time.Time] `json:"expiryTime,omitzero"`
 }
 
 func (g *GoogleCloudCredential) GetName() string { return g.Name }
 
 // Holds the properties that form a set of credentials for Oracle Cloud Infrastructure (OCI).
 type OciCredential struct {
-	Name        string                       `json:"name"`
-	Description optional.Optional[string]    `json:"description,omitzero"`
-	UserId      string                       `json:"userId"`
-	TenantId    string                       `json:"tenantId"`
-	Fingerprint string                       `json:"fingerprint"`
-	PrivateKey  string                       `json:"privateKey"`
-	Passphrase  optional.Optional[string]    `json:"passphrase,omitzero"`
-	ExpiryTime  optional.Optional[time.Time] `json:"expiryTime,omitzero"`
+	Name        string                    `json:"name"`
+	Description optional.Optional[string] `json:"description,omitzero"`
+
+	// The OCI User ID (ocid).
+	UserId string `json:"userId"`
+
+	// The OCI tenant ID (ocid).
+	TenantId string `json:"tenantId"`
+
+	// The OCI public key fingerprint.
+	Fingerprint string `json:"fingerprint"`
+
+	// The OCI private key.
+	PrivateKey string `json:"privateKey"`
+
+	// The OCI private key passphrase.
+	Passphrase optional.Optional[string] `json:"passphrase,omitzero"`
+
+	ExpiryTime optional.Optional[time.Time] `json:"expiryTime,omitzero"`
 }
 
 func (o *OciCredential) GetName() string { return o.Name }
@@ -100,16 +144,19 @@ type ErrorResponse struct {
 
 // Interface implemented by all model types that have a system generated ID field for identification
 type Identified struct {
+	// Returns the ID
 	Id optional.Optional[string] `json:"id,omitzero"`
 }
 
 // Interface implemented by all model types that have a tag field for user defined information
 type Tagged struct {
+	// Gets the user defined tag
 	Tag optional.Optional[string] `json:"tag,omitzero"`
 }
 
 // Interface implemented by all model types that have a name field
 type Named struct {
+	// Returns the name
 	Name optional.Optional[string] `json:"name,omitzero"`
 }
 
@@ -179,138 +226,322 @@ type AwsCapacityReservation struct {
 
 // Defines a source of compute provisioned using an AWS EC2 Fleet request.
 type AwsFleetComputeSource struct {
-	Traits                                  optional.Optional[ComputeSourceTraits]     `json:"traits,omitzero"`
-	InstancePricing                         optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
-	Id                                      optional.Optional[string]                  `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId                           optional.Optional[string]                  `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                                    string                                     `json:"name"`
-	Credential                              string                                     `json:"credential"`
-	Region                                  string                                     `json:"region"`
-	AvailabilityZone                        optional.Optional[string]                  `json:"availabilityZone,omitzero"`
-	SecurityGroupId                         string                                     `json:"securityGroupId"`
-	SubnetId                                optional.Optional[string]                  `json:"subnetId,omitzero"`
-	InstanceType                            string                                     `json:"instanceType"`
-	ImageId                                 string                                     `json:"imageId"`
-	UserData                                optional.Optional[string]                  `json:"userData,omitzero"`
-	InstanceTags                            map[string]string                          `json:"instanceTags,omitempty"`
-	BootVolumeSizeGb                        optional.Optional[int]                     `json:"bootVolumeSizeGb,omitzero"`
-	IamInstanceProfileArn                   optional.Optional[string]                  `json:"iamInstanceProfileArn,omitzero"`
-	KeyName                                 optional.Optional[string]                  `json:"keyName,omitzero"`
-	EnableDetailedMonitoring                optional.Optional[bool]                    `json:"enableDetailedMonitoring,omitzero"`
-	EnableInstanceMetadataTags              optional.Optional[bool]                    `json:"enableInstanceMetadataTags,omitzero"`
-	InstanceMetadataHttpPutResponseHopLimit optional.Optional[int]                     `json:"instanceMetadataHttpPutResponseHopLimit,omitzero"`
-	AssignPublicIp                          bool                                       `json:"assignPublicIp"`
-	CreateClusterPlacementGroup             optional.Optional[bool]                    `json:"createClusterPlacementGroup,omitzero"`
-	ExistingPlacementGroup                  optional.Optional[AwsPlacementGroup]       `json:"existingPlacementGroup,omitzero"`
-	CreateElasticFabricAdapter              optional.Optional[bool]                    `json:"createElasticFabricAdapter,omitzero"`
-	SecondaryNetworkInterfaces              []AwsSecondaryNetworkInterface             `json:"secondaryNetworkInterfaces,omitempty"`
-	CapacityReservation                     optional.Optional[AwsCapacityReservation]  `json:"capacityReservation,omitzero"`
-	Limit                                   int                                        `json:"limit"`
-	MaintainCapacity                        bool                                       `json:"maintainCapacity"`
-	InstanceOverrides                       []AwsFleetInstanceOverride                 `json:"instanceOverrides,omitempty"`
-	PurchaseOption                          AwsFleetPurchaseOption                     `json:"purchaseOption"`
-	OnDemandOptions                         optional.Optional[AwsFleetOnDemandOptions] `json:"onDemandOptions,omitzero"`
-	SpotOptions                             optional.Optional[AwsFleetSpotOptions]     `json:"spotOptions,omitzero"`
-	FleetId                                 optional.Optional[string]                  `json:"fleetId,omitzero" yd:"systemGenerated"`
-	InstanceSummary                         optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
-	Status                                  optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
-	StatusMessage                           optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
-	Exhaustion                              optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
-	SupportingResourceCreated               optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
-	RootDeviceName                          optional.Optional[string]                  `json:"rootDeviceName,omitzero" yd:"systemGenerated"`
-	Provider                                optional.Optional[CloudProvider]           `json:"provider,omitzero"`
+	Traits          optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	InstancePricing optional.Optional[InstancePricing]     `json:"instancePricing,omitzero"`
+	Id              optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId   optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name            string                                 `json:"name"`
+	Credential      string                                 `json:"credential"`
+
+	// The AWS region where instances will be provisioned.
+	Region string `json:"region"`
+
+	// The AWS availability zone within the region where instances will be provisioned.
+	AvailabilityZone optional.Optional[string] `json:"availabilityZone,omitzero"`
+
+	// The ID of the AWS Security Group for the provisioned instances.
+	SecurityGroupId string `json:"securityGroupId"`
+
+	// The ID of the subnet to use for the provisioned instances.
+	SubnetId optional.Optional[string] `json:"subnetId,omitzero"`
+
+	// The EC2 instance type for the provisioned instances.
+	InstanceType string `json:"instanceType"`
+
+	// The region-specific Amazon Machine Image (AMI) ID for the image to use for the provisioned
+	// instances. In a compute source template, this may instead be the ID of a MachineImage,
+	// MachineImageGroup or MachineImageFamily, resolved to a matching AMI ID when a compute requirement
+	// is provisioned from the template, or "*" for the image to be supplied by the compute requirement
+	// template or when provisioning from it. A value in a compute source template is not checked until
+	// a compute requirement is provisioned from it.
+	ImageId string `json:"imageId"`
+
+	UserData         optional.Optional[string] `json:"userData,omitzero"`
+	InstanceTags     map[string]string         `json:"instanceTags,omitempty"`
+	BootVolumeSizeGb optional.Optional[int]    `json:"bootVolumeSizeGb,omitzero"`
+
+	// The ARN of the IAM Instance Profile to use for the provisioned instances.
+	IamInstanceProfileArn optional.Optional[string] `json:"iamInstanceProfileArn,omitzero"`
+
+	// The name of the EC2 key pair to use when logging into any instances provisioned from this source.
+	KeyName optional.Optional[string] `json:"keyName,omitzero"`
+
+	// Indicates if provisioned instances should have detailed CloudWatch monitoring enabled.
+	EnableDetailedMonitoring optional.Optional[bool] `json:"enableDetailedMonitoring,omitzero"`
+
+	// Indicates if provisioned instances should expose their tags via instance metadata.
+	EnableInstanceMetadataTags optional.Optional[bool] `json:"enableInstanceMetadataTags,omitzero"`
+
+	// The number of network hops that an instance metadata service (IMDS) response is allowed to travel
+	// from provisioned instances. If null, the AWS default of 1 is used, which only allows processes
+	// running on the instance's host network to reach IMDS. Raise this when task workloads run in
+	// containers and need IMDS access (for example, to obtain instance-profile credentials or instance
+	// metadata): each container network boundary the response must cross consumes one hop, so use 2 for
+	// a single bridged container and 3 or more for nested, container-in-container workloads.
+	InstanceMetadataHttpPutResponseHopLimit optional.Optional[int] `json:"instanceMetadataHttpPutResponseHopLimit,omitzero"`
+
+	// Indicates if provisioned instances should be assigned public IP addresses.
+	AssignPublicIp bool `json:"assignPublicIp"`
+
+	// Indicates if instances should be provisioned within a cluster placement group.
+	CreateClusterPlacementGroup optional.Optional[bool] `json:"createClusterPlacementGroup,omitzero"`
+
+	// Indicates an existing placement group within which instances should be provisioned.
+	ExistingPlacementGroup optional.Optional[AwsPlacementGroup] `json:"existingPlacementGroup,omitzero"`
+
+	// Indicates if instances should be provisioned with an Elastic Fabric Adapter network interface.
+	CreateElasticFabricAdapter optional.Optional[bool] `json:"createElasticFabricAdapter,omitzero"`
+
+	// Secondary network interfaces to create on provisioned instances.
+	SecondaryNetworkInterfaces []AwsSecondaryNetworkInterface `json:"secondaryNetworkInterfaces,omitempty"`
+
+	// Specifies the capacity reservation to target for provisioned instances.
+	CapacityReservation optional.Optional[AwsCapacityReservation] `json:"capacityReservation,omitzero"`
+
+	Limit int `json:"limit"`
+
+	// Indicates if AWS EC2 Fleet should maintain the instance count independently of YellowDog Compute,
+	// replacing the reprovision functionality.
+	MaintainCapacity bool `json:"maintainCapacity"`
+
+	// Extra instance provision options that can override the main parameters set in this source.
+	InstanceOverrides []AwsFleetInstanceOverride `json:"instanceOverrides,omitempty"`
+
+	// Determines which instance purchase options (On-Demand and/or Spot) are available to AWS EC2
+	// Fleet.
+	PurchaseOption AwsFleetPurchaseOption `json:"purchaseOption"`
+
+	// Options related to provisioning On-Demand instances.
+	OnDemandOptions optional.Optional[AwsFleetOnDemandOptions] `json:"onDemandOptions,omitzero"`
+
+	// Options related to provisioning Spot instances.
+	SpotOptions optional.Optional[AwsFleetSpotOptions] `json:"spotOptions,omitzero"`
+
+	// The ID of the AWS EC2 Fleet.
+	FleetId optional.Optional[string] `json:"fleetId,omitzero" yd:"systemGenerated"`
+
+	InstanceSummary           optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
+	Status                    optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
+	StatusMessage             optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
+	Exhaustion                optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
+	SupportingResourceCreated optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
+	RootDeviceName            optional.Optional[string]                  `json:"rootDeviceName,omitzero" yd:"systemGenerated"`
+	Provider                  optional.Optional[CloudProvider]           `json:"provider,omitzero"`
 }
 
 func (a *AwsFleetComputeSource) GetId() string   { v, _ := a.Id.Get(); return v }
 func (a *AwsFleetComputeSource) GetName() string { return a.Name }
 
 type AwsFleetInstanceOverride struct {
-	AvailabilityZone optional.Optional[string]  `json:"availabilityZone,omitzero"`
-	InstanceType     string                     `json:"instanceType"`
-	SpotMaxPrice     optional.Optional[float64] `json:"spotMaxPrice,omitzero"`
-	SubnetId         optional.Optional[string]  `json:"subnetId,omitzero"`
+	// The AWS availability zone within the region where instances will be provisioned.
+	AvailabilityZone optional.Optional[string] `json:"availabilityZone,omitzero"`
+
+	// The EC2 instance type for the provisioned instances.
+	InstanceType string `json:"instanceType"`
+
+	// The maximum price that will be paid for spot instances.
+	SpotMaxPrice optional.Optional[float64] `json:"spotMaxPrice,omitzero"`
+
+	// The ID of the subnet to use for the provisioned instances.
+	SubnetId optional.Optional[string] `json:"subnetId,omitzero"`
 }
 
 type AwsFleetOnDemandOptions struct {
-	AllocationStrategy           optional.Optional[AwsFleetOnDemandAllocationStrategy] `json:"allocationStrategy,omitzero"`
-	UseCapacityReservationsFirst optional.Optional[bool]                               `json:"useCapacityReservationsFirst,omitzero"`
-	MaxTotalPrice                optional.Optional[float64]                            `json:"maxTotalPrice,omitzero"`
-	MinInstanceCount             optional.Optional[int]                                `json:"minInstanceCount,omitzero"`
-	SingleAvailabilityZone       optional.Optional[bool]                               `json:"singleAvailabilityZone,omitzero"`
-	SingleInstanceType           optional.Optional[bool]                               `json:"singleInstanceType,omitzero"`
+	// Determines the order of the instance overrides to use in fulfilling On-Demand capacity.
+	AllocationStrategy optional.Optional[AwsFleetOnDemandAllocationStrategy] `json:"allocationStrategy,omitzero"`
+
+	// Indicates if AWS EC2 Fleet should use unused Capacity Reservations to fulfill On-Demand capacity.
+	UseCapacityReservationsFirst optional.Optional[bool] `json:"useCapacityReservationsFirst,omitzero"`
+
+	// The maximum amount per hour for On-Demand instances.
+	MaxTotalPrice optional.Optional[float64] `json:"maxTotalPrice,omitzero"`
+
+	// The minimum number of On-Demand instances that must be provisioned in the fleet.
+	MinInstanceCount optional.Optional[int] `json:"minInstanceCount,omitzero"`
+
+	// Indicates that AWS EC2 Fleet should provision all On-Demand instances into a single availability
+	// zone.
+	SingleAvailabilityZone optional.Optional[bool] `json:"singleAvailabilityZone,omitzero"`
+
+	// Indicates that AWS EC2 Fleet should use a single instance type to provision all On-Demand
+	// instances.
+	SingleInstanceType optional.Optional[bool] `json:"singleInstanceType,omitzero"`
 }
 
 type AwsFleetSpotOptions struct {
-	AllocationStrategy                   optional.Optional[AwsFleetSpotAllocationStrategy] `json:"allocationStrategy,omitzero"`
-	InstancePoolsToUseCount              optional.Optional[int]                            `json:"instancePoolsToUseCount,omitzero"`
-	LaunchReplacementInstanceOnRebalance optional.Optional[bool]                           `json:"launchReplacementInstanceOnRebalance,omitzero"`
-	MaxTotalPrice                        optional.Optional[float64]                        `json:"maxTotalPrice,omitzero"`
-	MinInstanceCount                     optional.Optional[int]                            `json:"minInstanceCount,omitzero"`
-	SingleAvailabilityZone               optional.Optional[bool]                           `json:"singleAvailabilityZone,omitzero"`
-	SingleInstanceType                   optional.Optional[bool]                           `json:"singleInstanceType,omitzero"`
+	// Determines the order of the instance overrides to use in fulfilling Spot capacity.
+	AllocationStrategy optional.Optional[AwsFleetSpotAllocationStrategy] `json:"allocationStrategy,omitzero"`
+
+	// The number of Spot pools across which AWS EC2 Fleet should allocate Spot capacity when using
+	// LOWEST_PRICE Spot allocation strategy.
+	InstancePoolsToUseCount optional.Optional[int] `json:"instancePoolsToUseCount,omitzero"`
+
+	// Allow AWS EC2 Fleet to launch a replacement Spot instance when an instance rebalance notification
+	// is emitted for an existing Spot instance.
+	LaunchReplacementInstanceOnRebalance optional.Optional[bool] `json:"launchReplacementInstanceOnRebalance,omitzero"`
+
+	// The maximum amount per hour for Spot instances.
+	MaxTotalPrice optional.Optional[float64] `json:"maxTotalPrice,omitzero"`
+
+	// The minimum number of Spot instances that must be provisioned in the fleet.
+	MinInstanceCount optional.Optional[int] `json:"minInstanceCount,omitzero"`
+
+	// Indicates that AWS EC2 Fleet should provision all Spot instances into a single availability zone.
+	SingleAvailabilityZone optional.Optional[bool] `json:"singleAvailabilityZone,omitzero"`
+
+	// Indicates that AWS EC2 Fleet should use a single instance type to provision all Spot instances.
+	SingleInstanceType optional.Optional[bool] `json:"singleInstanceType,omitzero"`
 }
 
 // Extends Instance to add fields specific to the AWS compute sources.
 type AwsInstance struct {
-	InstanceLifecycle optional.Optional[string]         `json:"instanceLifecycle,omitzero"`
-	Id                optional.Optional[InstanceId]     `json:"id,omitzero"`
-	CreatedTime       optional.Optional[time.Time]      `json:"createdTime,omitzero"`
-	Provider          optional.Optional[CloudProvider]  `json:"provider,omitzero"`
-	InstanceType      optional.Optional[string]         `json:"instanceType,omitzero"`
-	Region            optional.Optional[string]         `json:"region,omitzero"`
-	Subregion         optional.Optional[string]         `json:"subregion,omitzero"`
-	ImageId           optional.Optional[string]         `json:"imageId,omitzero"`
-	Hostname          optional.Optional[string]         `json:"hostname,omitzero"`
-	PrivateIpAddress  optional.Optional[string]         `json:"privateIpAddress,omitzero"`
-	PublicIpAddress   optional.Optional[string]         `json:"publicIpAddress,omitzero"`
-	Spot              bool                              `json:"spot"`
-	Status            optional.Optional[InstanceStatus] `json:"status,omitzero"`
-	StatusChangedTime optional.Optional[time.Time]      `json:"statusChangedTime,omitzero"`
-	NextStatus        optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
+	// The AWS EC2 instance lifecycle value for this instance.
+	InstanceLifecycle optional.Optional[string] `json:"instanceLifecycle,omitzero"`
+
+	// The unique identifier for this instance formed from the YellowDog Compute Source ID and the
+	// provider supplied instance ID
+	Id optional.Optional[InstanceId] `json:"id,omitzero"`
+
+	// The date and time when this instance was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero"`
+
+	// The cloud provider that supplies this instance.
+	Provider optional.Optional[CloudProvider] `json:"provider,omitzero"`
+
+	// The machine type of this instance.
+	InstanceType optional.Optional[string] `json:"instanceType,omitzero"`
+
+	// The region where this instance is provisioned.
+	Region optional.Optional[string] `json:"region,omitzero"`
+
+	// The subregion where this instance is provisioned.
+	Subregion optional.Optional[string] `json:"subregion,omitzero"`
+
+	// The machine image ID used for this instance.
+	ImageId optional.Optional[string] `json:"imageId,omitzero"`
+
+	// The hostname of this instance.
+	Hostname optional.Optional[string] `json:"hostname,omitzero"`
+
+	// The private IP address of this instance.
+	PrivateIpAddress optional.Optional[string] `json:"privateIpAddress,omitzero"`
+
+	// The public IP address of this instance.
+	PublicIpAddress optional.Optional[string] `json:"publicIpAddress,omitzero"`
+
+	// Indicates if this instance was provisioned via spot pricing vs on-demand.
+	Spot bool `json:"spot"`
+
+	// The status of this instance.
+	Status optional.Optional[InstanceStatus] `json:"status,omitzero"`
+
+	// The date and time when the status last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero"`
+
+	// The next status of this instance when a status transition has been requested of the provider.
+	NextStatus optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
 }
 
 func (a *AwsInstance) GetId() InstanceId { v, _ := a.Id.Get(); return v }
 
 // Defines a source of compute composed of AWS EC2 instances using the RunInstances API.
 type AwsInstancesComputeSource struct {
-	Traits                                  optional.Optional[ComputeSourceTraits]     `json:"traits,omitzero"`
-	InstancePricing                         optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
-	Id                                      optional.Optional[string]                  `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId                           optional.Optional[string]                  `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                                    string                                     `json:"name"`
-	Credential                              string                                     `json:"credential"`
-	Region                                  string                                     `json:"region"`
-	AvailabilityZone                        optional.Optional[string]                  `json:"availabilityZone,omitzero"`
-	SecurityGroupId                         string                                     `json:"securityGroupId"`
-	SubnetId                                optional.Optional[string]                  `json:"subnetId,omitzero"`
-	InstanceType                            string                                     `json:"instanceType"`
-	ImageId                                 string                                     `json:"imageId"`
-	UserData                                optional.Optional[string]                  `json:"userData,omitzero"`
-	InstanceTags                            map[string]string                          `json:"instanceTags,omitempty"`
-	BootVolumeSizeGb                        optional.Optional[int]                     `json:"bootVolumeSizeGb,omitzero"`
-	IamInstanceProfileArn                   optional.Optional[string]                  `json:"iamInstanceProfileArn,omitzero"`
-	KeyName                                 optional.Optional[string]                  `json:"keyName,omitzero"`
-	EnableDetailedMonitoring                optional.Optional[bool]                    `json:"enableDetailedMonitoring,omitzero"`
-	EnableInstanceMetadataTags              optional.Optional[bool]                    `json:"enableInstanceMetadataTags,omitzero"`
-	InstanceMetadataHttpPutResponseHopLimit optional.Optional[int]                     `json:"instanceMetadataHttpPutResponseHopLimit,omitzero"`
-	UseCapacityBlock                        optional.Optional[bool]                    `json:"useCapacityBlock,omitzero"`
-	AssignPublicIp                          bool                                       `json:"assignPublicIp"`
-	CreateClusterPlacementGroup             optional.Optional[bool]                    `json:"createClusterPlacementGroup,omitzero"`
-	ExistingPlacementGroup                  optional.Optional[AwsPlacementGroup]       `json:"existingPlacementGroup,omitzero"`
-	CreateElasticFabricAdapter              optional.Optional[bool]                    `json:"createElasticFabricAdapter,omitzero"`
-	SecondaryNetworkInterfaces              []AwsSecondaryNetworkInterface             `json:"secondaryNetworkInterfaces,omitempty"`
-	CapacityReservation                     optional.Optional[AwsCapacityReservation]  `json:"capacityReservation,omitzero"`
-	Limit                                   int                                        `json:"limit"`
-	SpecifyMinimum                          bool                                       `json:"specifyMinimum"`
-	Spot                                    bool                                       `json:"spot"`
-	SpotMaxPrice                            optional.Optional[float64]                 `json:"spotMaxPrice,omitzero"`
-	InstanceSummary                         optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
-	Status                                  optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
-	StatusMessage                           optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
-	Exhaustion                              optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
-	SupportingResourceCreated               optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
-	RootDeviceName                          optional.Optional[string]                  `json:"rootDeviceName,omitzero" yd:"systemGenerated"`
-	Provider                                optional.Optional[CloudProvider]           `json:"provider,omitzero"`
+	Traits          optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	InstancePricing optional.Optional[InstancePricing]     `json:"instancePricing,omitzero"`
+	Id              optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId   optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name            string                                 `json:"name"`
+	Credential      string                                 `json:"credential"`
+
+	// The AWS region where instances will be provisioned.
+	Region string `json:"region"`
+
+	// The AWS availability zone within the region where instances will be provisioned.
+	AvailabilityZone optional.Optional[string] `json:"availabilityZone,omitzero"`
+
+	// The ID of the AWS Security Group for the provisioned instances.
+	SecurityGroupId string `json:"securityGroupId"`
+
+	// The ID of the subnet to use for the provisioned instances.
+	SubnetId optional.Optional[string] `json:"subnetId,omitzero"`
+
+	// The EC2 instance type for the provisioned instances.
+	InstanceType string `json:"instanceType"`
+
+	// The region-specific Amazon Machine Image (AMI) ID for the image to use for the provisioned
+	// instances. In a compute source template, this may instead be the ID of a MachineImage,
+	// MachineImageGroup or MachineImageFamily, resolved to a matching AMI ID when a compute requirement
+	// is provisioned from the template, or "*" for the image to be supplied by the compute requirement
+	// template or when provisioning from it. A value in a compute source template is not checked until
+	// a compute requirement is provisioned from it.
+	ImageId string `json:"imageId"`
+
+	UserData         optional.Optional[string] `json:"userData,omitzero"`
+	InstanceTags     map[string]string         `json:"instanceTags,omitempty"`
+	BootVolumeSizeGb optional.Optional[int]    `json:"bootVolumeSizeGb,omitzero"`
+
+	// The ARN of the IAM Instance Profile to use for the provisioned instances.
+	IamInstanceProfileArn optional.Optional[string] `json:"iamInstanceProfileArn,omitzero"`
+
+	// The name of the EC2 key pair to use when logging into any instances provisioned from this source.
+	KeyName optional.Optional[string] `json:"keyName,omitzero"`
+
+	// Indicates if provisioned instances should have detailed CloudWatch monitoring enabled.
+	EnableDetailedMonitoring optional.Optional[bool] `json:"enableDetailedMonitoring,omitzero"`
+
+	// Indicates if provisioned instances should expose their tags via instance metadata.
+	EnableInstanceMetadataTags optional.Optional[bool] `json:"enableInstanceMetadataTags,omitzero"`
+
+	// The number of network hops that an instance metadata service (IMDS) response is allowed to travel
+	// from provisioned instances. If null, the AWS default of 1 is used, which only allows processes
+	// running on the instance's host network to reach IMDS. Raise this when task workloads run in
+	// containers and need IMDS access (for example, to obtain instance-profile credentials or instance
+	// metadata): each container network boundary the response must cross consumes one hop, so use 2 for
+	// a single bridged container and 3 or more for nested, container-in-container workloads.
+	InstanceMetadataHttpPutResponseHopLimit optional.Optional[int] `json:"instanceMetadataHttpPutResponseHopLimit,omitzero"`
+
+	// Indicates if instances should be provisioned within a reserved capacity block.
+	UseCapacityBlock optional.Optional[bool] `json:"useCapacityBlock,omitzero"`
+
+	// Indicates if provisioned instances should be assigned public IP addresses.
+	AssignPublicIp bool `json:"assignPublicIp"`
+
+	// Indicates if instances should be provisioned within a cluster placement group.
+	CreateClusterPlacementGroup optional.Optional[bool] `json:"createClusterPlacementGroup,omitzero"`
+
+	// Indicates an existing placement group within which instances should be provisioned.
+	ExistingPlacementGroup optional.Optional[AwsPlacementGroup] `json:"existingPlacementGroup,omitzero"`
+
+	// Indicates if instances should be provisioned with an Elastic Fabric Adapter network interface.
+	CreateElasticFabricAdapter optional.Optional[bool] `json:"createElasticFabricAdapter,omitzero"`
+
+	// Secondary network interfaces to create on provisioned instances.
+	SecondaryNetworkInterfaces []AwsSecondaryNetworkInterface `json:"secondaryNetworkInterfaces,omitempty"`
+
+	// Specifies the capacity reservation to target for provisioned instances.
+	CapacityReservation optional.Optional[AwsCapacityReservation] `json:"capacityReservation,omitzero"`
+
+	Limit int `json:"limit"`
+
+	// Indicates if YellowDog Compute should specify the minimum when requesting instances from AWS. If
+	// true, then no instances are provisioned unless all requested instances are available; otherwise,
+	// if false, YellowDog Compute will provision as many instances as possible up to the number
+	// requested from this compute source.
+	SpecifyMinimum bool `json:"specifyMinimum"`
+
+	// Indicates if spot instances should be requested rather than on-demand.
+	Spot bool `json:"spot"`
+
+	// The maximum price that will be paid for instances provisioned from this source.
+	SpotMaxPrice optional.Optional[float64] `json:"spotMaxPrice,omitzero"`
+
+	InstanceSummary           optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
+	Status                    optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
+	StatusMessage             optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
+	Exhaustion                optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
+	SupportingResourceCreated optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
+	RootDeviceName            optional.Optional[string]                  `json:"rootDeviceName,omitzero" yd:"systemGenerated"`
+	Provider                  optional.Optional[CloudProvider]           `json:"provider,omitzero"`
 }
 
 func (a *AwsInstancesComputeSource) GetId() string   { v, _ := a.Id.Get(); return v }
@@ -322,9 +553,16 @@ type AwsPlacementGroup struct {
 }
 
 type AwsSecondaryNetworkInterface struct {
-	NetworkInterfaceType AwsNetworkInterfaceType   `json:"networkInterfaceType"`
-	SubnetId             optional.Optional[string] `json:"subnetId,omitzero"`
-	SecurityGroupId      optional.Optional[string] `json:"securityGroupId,omitzero"`
+	// Determines the type of the network interface.
+	NetworkInterfaceType AwsNetworkInterfaceType `json:"networkInterfaceType"`
+
+	// Optional subnetId for this network interface. If not specified the subnetId of the parent source
+	// is used.
+	SubnetId optional.Optional[string] `json:"subnetId,omitzero"`
+
+	// Optional securityGroupId for this network interface. If not specified the securityGroupId of the
+	// parent source is used.
+	SecurityGroupId optional.Optional[string] `json:"securityGroupId,omitzero"`
 }
 
 type OAuth2AuthenticationProperties struct {
@@ -341,96 +579,173 @@ type AzureAccountAuthenticationProperties struct {
 
 // Extends Instance to add fields specific to the Azure compute source.
 type AzureInstance struct {
-	ResourceId        optional.Optional[string]         `json:"resourceId,omitzero"`
-	Id                optional.Optional[InstanceId]     `json:"id,omitzero"`
-	CreatedTime       optional.Optional[time.Time]      `json:"createdTime,omitzero"`
-	Provider          optional.Optional[CloudProvider]  `json:"provider,omitzero"`
-	InstanceType      optional.Optional[string]         `json:"instanceType,omitzero"`
-	Region            optional.Optional[string]         `json:"region,omitzero"`
-	Subregion         optional.Optional[string]         `json:"subregion,omitzero"`
-	ImageId           optional.Optional[string]         `json:"imageId,omitzero"`
-	Hostname          optional.Optional[string]         `json:"hostname,omitzero"`
-	PrivateIpAddress  optional.Optional[string]         `json:"privateIpAddress,omitzero"`
-	PublicIpAddress   optional.Optional[string]         `json:"publicIpAddress,omitzero"`
-	Spot              bool                              `json:"spot"`
-	Status            optional.Optional[InstanceStatus] `json:"status,omitzero"`
-	StatusChangedTime optional.Optional[time.Time]      `json:"statusChangedTime,omitzero"`
-	NextStatus        optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
+	ResourceId optional.Optional[string] `json:"resourceId,omitzero"`
+
+	// The unique identifier for this instance formed from the YellowDog Compute Source ID and the
+	// provider supplied instance ID
+	Id optional.Optional[InstanceId] `json:"id,omitzero"`
+
+	// The date and time when this instance was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero"`
+
+	// The cloud provider that supplies this instance.
+	Provider optional.Optional[CloudProvider] `json:"provider,omitzero"`
+
+	// The machine type of this instance.
+	InstanceType optional.Optional[string] `json:"instanceType,omitzero"`
+
+	// The region where this instance is provisioned.
+	Region optional.Optional[string] `json:"region,omitzero"`
+
+	// The subregion where this instance is provisioned.
+	Subregion optional.Optional[string] `json:"subregion,omitzero"`
+
+	// The machine image ID used for this instance.
+	ImageId optional.Optional[string] `json:"imageId,omitzero"`
+
+	// The hostname of this instance.
+	Hostname optional.Optional[string] `json:"hostname,omitzero"`
+
+	// The private IP address of this instance.
+	PrivateIpAddress optional.Optional[string] `json:"privateIpAddress,omitzero"`
+
+	// The public IP address of this instance.
+	PublicIpAddress optional.Optional[string] `json:"publicIpAddress,omitzero"`
+
+	// Indicates if this instance was provisioned via spot pricing vs on-demand.
+	Spot bool `json:"spot"`
+
+	// The status of this instance.
+	Status optional.Optional[InstanceStatus] `json:"status,omitzero"`
+
+	// The date and time when the status last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero"`
+
+	// The next status of this instance when a status transition has been requested of the provider.
+	NextStatus optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
 }
 
 func (a *AzureInstance) GetId() InstanceId { v, _ := a.Id.Get(); return v }
 
 type AzureInstancesComputeSource struct {
-	Traits                        optional.Optional[ComputeSourceTraits]     `json:"traits,omitzero"`
-	Id                            optional.Optional[string]                  `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId                 optional.Optional[string]                  `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                          string                                     `json:"name"`
-	Credential                    string                                     `json:"credential"`
-	Region                        string                                     `json:"region"`
-	AvailabilityZone              optional.Optional[string]                  `json:"availabilityZone,omitzero"`
-	NetworkResourceGroupName      string                                     `json:"networkResourceGroupName"`
-	NetworkName                   string                                     `json:"networkName"`
-	SubnetName                    string                                     `json:"subnetName"`
-	Environment                   optional.Optional[string]                  `json:"environment,omitzero"`
-	VmSize                        string                                     `json:"vmSize"`
-	ImageId                       string                                     `json:"imageId"`
-	UserData                      optional.Optional[string]                  `json:"userData,omitzero"`
-	InstanceTags                  map[string]string                          `json:"instanceTags,omitempty"`
-	BootVolumeSizeGb              optional.Optional[int]                     `json:"bootVolumeSizeGb,omitzero"`
-	AdminUserCredential           optional.Optional[string]                  `json:"adminUserCredential,omitzero"`
-	SshKey                        optional.Optional[string]                  `json:"sshKey,omitzero"`
-	AssignPublicIp                bool                                       `json:"assignPublicIp"`
-	CreateProximityPlacementGroup optional.Optional[bool]                    `json:"createProximityPlacementGroup,omitzero"`
-	UseAcceleratedNetworking      optional.Optional[bool]                    `json:"useAcceleratedNetworking,omitzero"`
-	UseSpot                       optional.Optional[bool]                    `json:"useSpot,omitzero"`
-	SpotMaxPrice                  optional.Optional[float64]                 `json:"spotMaxPrice,omitzero"`
-	TrustedLaunch                 optional.Optional[AzureTrustedLaunch]      `json:"trustedLaunch,omitzero"`
-	Limit                         int                                        `json:"limit"`
-	InstanceSummary               optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
-	Status                        optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
-	StatusMessage                 optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
-	Exhaustion                    optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
-	SupportingResourceCreated     optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
-	Provider                      optional.Optional[CloudProvider]           `json:"provider,omitzero"`
-	InstancePricing               optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
+	Traits        optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	Id            optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name          string                                 `json:"name"`
+	Credential    string                                 `json:"credential"`
+
+	// The Azure region where instances will be provisioned.
+	Region string `json:"region"`
+
+	AvailabilityZone         optional.Optional[string] `json:"availabilityZone,omitzero"`
+	NetworkResourceGroupName string                    `json:"networkResourceGroupName"`
+	NetworkName              string                    `json:"networkName"`
+	SubnetName               string                    `json:"subnetName"`
+	Environment              optional.Optional[string] `json:"environment,omitzero"`
+	VmSize                   string                    `json:"vmSize"`
+
+	// The YellowDog prefixed Azure image ID for the image to use for the provisioned instances.
+	ImageId string `json:"imageId"`
+
+	UserData         optional.Optional[string] `json:"userData,omitzero"`
+	InstanceTags     map[string]string         `json:"instanceTags,omitempty"`
+	BootVolumeSizeGb optional.Optional[int]    `json:"bootVolumeSizeGb,omitzero"`
+
+	// Optionally specifies the name of an AzureInstanceCredential that provides the admin user name and
+	// password to use for root (Linux) or administrator (Windows). If not specified, then YellowDog
+	// Compute uses the default admin user name and a different randomly generated password for each
+	// instance.
+	AdminUserCredential optional.Optional[string] `json:"adminUserCredential,omitzero"`
+
+	// The public SSH key. If provided, instances will be accessible with the matching private key
+	// through SSH.
+	SshKey optional.Optional[string] `json:"sshKey,omitzero"`
+
+	AssignPublicIp bool `json:"assignPublicIp"`
+
+	// Indicates if instances should be provisioned within a proximity placement group.
+	CreateProximityPlacementGroup optional.Optional[bool] `json:"createProximityPlacementGroup,omitzero"`
+
+	// Indicates if instances should be provisioned with a primary networking interface with accelerated
+	// networking.
+	UseAcceleratedNetworking optional.Optional[bool] `json:"useAcceleratedNetworking,omitzero"`
+
+	UseSpot      optional.Optional[bool]    `json:"useSpot,omitzero"`
+	SpotMaxPrice optional.Optional[float64] `json:"spotMaxPrice,omitzero"`
+
+	// Specifies the Trusted Launch security settings for provisioned instances.
+	TrustedLaunch optional.Optional[AzureTrustedLaunch] `json:"trustedLaunch,omitzero"`
+
+	Limit                     int                                        `json:"limit"`
+	InstanceSummary           optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
+	Status                    optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
+	StatusMessage             optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
+	Exhaustion                optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
+	SupportingResourceCreated optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
+	Provider                  optional.Optional[CloudProvider]           `json:"provider,omitzero"`
+	InstancePricing           optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
 }
 
 func (a *AzureInstancesComputeSource) GetId() string   { v, _ := a.Id.Get(); return v }
 func (a *AzureInstancesComputeSource) GetName() string { return a.Name }
 
 type AzureScaleSetComputeSource struct {
-	Traits                        optional.Optional[ComputeSourceTraits]     `json:"traits,omitzero"`
-	Id                            optional.Optional[string]                  `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId                 optional.Optional[string]                  `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                          string                                     `json:"name"`
-	Credential                    string                                     `json:"credential"`
-	Region                        string                                     `json:"region"`
-	AvailabilityZone              optional.Optional[string]                  `json:"availabilityZone,omitzero"`
-	NetworkResourceGroupName      string                                     `json:"networkResourceGroupName"`
-	NetworkName                   string                                     `json:"networkName"`
-	SubnetName                    string                                     `json:"subnetName"`
-	Environment                   optional.Optional[string]                  `json:"environment,omitzero"`
-	VmSize                        string                                     `json:"vmSize"`
-	ImageId                       string                                     `json:"imageId"`
-	UserData                      optional.Optional[string]                  `json:"userData,omitzero"`
-	InstanceTags                  map[string]string                          `json:"instanceTags,omitempty"`
-	BootVolumeSizeGb              optional.Optional[int]                     `json:"bootVolumeSizeGb,omitzero"`
-	AdminUserCredential           optional.Optional[string]                  `json:"adminUserCredential,omitzero"`
-	SshKey                        optional.Optional[string]                  `json:"sshKey,omitzero"`
-	AssignPublicIp                bool                                       `json:"assignPublicIp"`
-	CreateProximityPlacementGroup optional.Optional[bool]                    `json:"createProximityPlacementGroup,omitzero"`
-	UseAcceleratedNetworking      optional.Optional[bool]                    `json:"useAcceleratedNetworking,omitzero"`
-	UseSpot                       optional.Optional[bool]                    `json:"useSpot,omitzero"`
-	SpotMaxPrice                  optional.Optional[float64]                 `json:"spotMaxPrice,omitzero"`
-	TrustedLaunch                 optional.Optional[AzureTrustedLaunch]      `json:"trustedLaunch,omitzero"`
-	Limit                         int                                        `json:"limit"`
-	InstanceSummary               optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
-	Status                        optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
-	StatusMessage                 optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
-	Exhaustion                    optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
-	SupportingResourceCreated     optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
-	Provider                      optional.Optional[CloudProvider]           `json:"provider,omitzero"`
-	InstancePricing               optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
+	Traits        optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	Id            optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name          string                                 `json:"name"`
+	Credential    string                                 `json:"credential"`
+
+	// The Azure region where instances will be provisioned.
+	Region string `json:"region"`
+
+	AvailabilityZone         optional.Optional[string] `json:"availabilityZone,omitzero"`
+	NetworkResourceGroupName string                    `json:"networkResourceGroupName"`
+	NetworkName              string                    `json:"networkName"`
+	SubnetName               string                    `json:"subnetName"`
+	Environment              optional.Optional[string] `json:"environment,omitzero"`
+	VmSize                   string                    `json:"vmSize"`
+
+	// The YellowDog prefixed Azure image ID for the image to use for the provisioned instances.
+	ImageId string `json:"imageId"`
+
+	UserData         optional.Optional[string] `json:"userData,omitzero"`
+	InstanceTags     map[string]string         `json:"instanceTags,omitempty"`
+	BootVolumeSizeGb optional.Optional[int]    `json:"bootVolumeSizeGb,omitzero"`
+
+	// Optionally specifies the name of an AzureInstanceCredential that provides the admin user name and
+	// password to use for root (Linux) or administrator (Windows). If not specified, then YellowDog
+	// Compute uses the default admin user name and a randomly generated password, which is shared by
+	// all instances in the scale set.
+	AdminUserCredential optional.Optional[string] `json:"adminUserCredential,omitzero"`
+
+	// The public SSH key. If provided, instances will be accessible with the matching private key
+	// through SSH.
+	SshKey optional.Optional[string] `json:"sshKey,omitzero"`
+
+	AssignPublicIp bool `json:"assignPublicIp"`
+
+	// Indicates if instances should be provisioned within a proximity placement group.
+	CreateProximityPlacementGroup optional.Optional[bool] `json:"createProximityPlacementGroup,omitzero"`
+
+	// Indicates if instances should be provisioned with a primary networking interface with accelerated
+	// networking.
+	UseAcceleratedNetworking optional.Optional[bool] `json:"useAcceleratedNetworking,omitzero"`
+
+	UseSpot      optional.Optional[bool]    `json:"useSpot,omitzero"`
+	SpotMaxPrice optional.Optional[float64] `json:"spotMaxPrice,omitzero"`
+
+	// Specifies the Trusted Launch security settings for provisioned instances.
+	TrustedLaunch optional.Optional[AzureTrustedLaunch] `json:"trustedLaunch,omitzero"`
+
+	Limit                     int                                        `json:"limit"`
+	InstanceSummary           optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
+	Status                    optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
+	StatusMessage             optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
+	Exhaustion                optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
+	SupportingResourceCreated optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
+	Provider                  optional.Optional[CloudProvider]           `json:"provider,omitzero"`
+	InstancePricing           optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
 }
 
 func (a *AzureScaleSetComputeSource) GetId() string   { v, _ := a.Id.Get(); return v }
@@ -592,23 +907,55 @@ func (c *ClusterSpec) UnmarshalJSON(data []byte) error {
 // service and clients in order to request compute resource and to monitor the state of that
 // resource.
 type ComputeRequirement struct {
-	Id                    optional.Optional[string]                                `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedTime           optional.Optional[time.Time]                             `json:"createdTime,omitzero" yd:"systemGenerated"`
-	CreatedById           optional.Optional[string]                                `json:"createdById,omitzero" yd:"systemGenerated"`
-	CreatedFromId         optional.Optional[string]                                `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	StatusChangedTime     optional.Optional[time.Time]                             `json:"statusChangedTime,omitzero" yd:"systemGenerated"`
-	SupportedOperations   optional.Optional[ComputeRequirementSupportedOperations] `json:"supportedOperations,omitzero" yd:"systemGenerated"`
-	Tag                   optional.Optional[string]                                `json:"tag,omitzero"`
-	Namespace             string                                                   `json:"namespace"`
-	Name                  string                                                   `json:"name"`
-	ProvisionStrategy     ComputeProvisionStrategy                                 `json:"provisionStrategy"`
-	TargetInstanceCount   int                                                      `json:"targetInstanceCount"`
-	ExpectedInstanceCount int                                                      `json:"expectedInstanceCount"`
-	MaintainInstanceCount bool                                                     `json:"maintainInstanceCount"`
-	Status                optional.Optional[ComputeRequirementStatus]              `json:"status,omitzero" yd:"systemGenerated"`
-	NextStatus            optional.Optional[ComputeRequirementStatus]              `json:"nextStatus,omitzero"`
-	AutoShutdown          optional.Optional[AutoShutdown]                          `json:"autoShutdown,omitzero"`
-	AutoShutdownTime      optional.Optional[time.Time]                             `json:"autoShutdownTime,omitzero" yd:"systemGenerated"`
+	// The ID of this compute requirement that is generated by YellowDog Compute when the requirement is
+	// first submitted.
+	Id optional.Optional[string] `json:"id,omitzero" yd:"systemGenerated"`
+
+	// The date and time when this compute requirement was first submitted to YellowDog Compute.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero" yd:"systemGenerated"`
+
+	// The ID of the User or Application that first submitted this compute requirement.
+	CreatedById optional.Optional[string] `json:"createdById,omitzero" yd:"systemGenerated"`
+
+	// Gets the ID of the requirement template if this requirement was created from a template.
+	CreatedFromId optional.Optional[string] `json:"createdFromId,omitzero" yd:"systemGenerated"`
+
+	// The date and time when the status or nextStatus last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero" yd:"systemGenerated"`
+
+	SupportedOperations optional.Optional[ComputeRequirementSupportedOperations] `json:"supportedOperations,omitzero" yd:"systemGenerated"`
+	Tag                 optional.Optional[string]                                `json:"tag,omitzero"`
+
+	// The user allocated namespace used to group compute requirements and other objects together.
+	Namespace string `json:"namespace"`
+
+	// The user allocated name used to uniquely identify this compute requirement within its namespace.
+	Name string `json:"name"`
+
+	// The compute provision strategy that YellowDog Compute must use when provisioning instances to
+	// meet this requirement.
+	ProvisionStrategy ComputeProvisionStrategy `json:"provisionStrategy"`
+
+	// The number of instances to be provisioned to meet this compute requirement.
+	TargetInstanceCount int `json:"targetInstanceCount"`
+
+	// The number of alive instances expected based on existing instances and the most recent provision
+	// action.
+	ExpectedInstanceCount int `json:"expectedInstanceCount"`
+
+	// Indicates if the Compute Service should automatically attempt to provision new instances if the
+	// number of alive instances (PENDING, RUNNING, STOPPING or STOPPED) is below the specified
+	// targetInstanceCount. This is only done while the compute requirement is RUNNING.
+	MaintainInstanceCount bool `json:"maintainInstanceCount"`
+
+	// The status of this compute requirement.
+	Status optional.Optional[ComputeRequirementStatus] `json:"status,omitzero" yd:"systemGenerated"`
+
+	// The next status of this compute requirement when a status transition is being requested.
+	NextStatus optional.Optional[ComputeRequirementStatus] `json:"nextStatus,omitzero"`
+
+	AutoShutdown     optional.Optional[AutoShutdown] `json:"autoShutdown,omitzero"`
+	AutoShutdownTime optional.Optional[time.Time]    `json:"autoShutdownTime,omitzero" yd:"systemGenerated"`
 }
 
 func (c *ComputeRequirement) UnmarshalJSON(data []byte) error {
@@ -723,8 +1070,12 @@ type ComputeRequirementSupportedOperations struct {
 
 // Provides details for a compute source that is exhausted or nearing exhaustion.
 type ComputeSourceExhaustion struct {
-	Status              optional.Optional[ComputeSourceExhaustionStatus] `json:"status,omitzero"`
-	ExpectedTermination optional.Optional[time.Time]                     `json:"expectedTermination,omitzero"`
+	// If the source is associated with an exhausted allowance, gets the exhaustion status.
+	Status optional.Optional[ComputeSourceExhaustionStatus] `json:"status,omitzero"`
+
+	// The expected termination time when an associated exhausted allowance's hard limit grace period
+	// will expire.
+	ExpectedTermination optional.Optional[time.Time] `json:"expectedTermination,omitzero"`
 }
 
 type ComputeSourceTemplate struct {
@@ -773,9 +1124,11 @@ func (c *ComputeSourceTemplate) UnmarshalJSON(data []byte) error {
 
 // Describes behavioural traits specific to a compute source.
 type ComputeSourceTraits struct {
-	CanStopStart     bool `json:"canStopStart"`
-	CanRestart       bool `json:"canRestart"`
-	CanScaleOut      bool `json:"canScaleOut"`
+	CanStopStart bool `json:"canStopStart"`
+	CanRestart   bool `json:"canRestart"`
+	CanScaleOut  bool `json:"canScaleOut"`
+
+	// Indicates if the compute source is responsible itself for maintaining its target instance count.
 	IsSelfMaintained bool `json:"isSelfMaintained"`
 }
 
@@ -820,9 +1173,12 @@ type WorkerPoolProperties struct {
 // a configured worker pool.
 type ConfiguredWorkerPoolProperties struct {
 	NodeConfiguration optional.Optional[WorkerPoolNodeConfiguration] `json:"nodeConfiguration,omitzero"`
-	TargetNodeCount   optional.Optional[int]                         `json:"targetNodeCount,omitzero"`
-	WorkerTag         optional.Optional[string]                      `json:"workerTag,omitzero"`
-	MetricsEnabled    optional.Optional[bool]                        `json:"metricsEnabled,omitzero"`
+
+	// The number of nodes that will be configured to register with this worker pool.
+	TargetNodeCount optional.Optional[int] `json:"targetNodeCount,omitzero"`
+
+	WorkerTag      optional.Optional[string] `json:"workerTag,omitzero"`
+	MetricsEnabled optional.Optional[bool]   `json:"metricsEnabled,omitzero"`
 }
 
 type Range[T any] struct {
@@ -867,27 +1223,59 @@ func (e *ExternalUser) GetName() string { return e.Name }
 // A FailurePolicy can be used in conjunction with a RetryPolicy or the deprecated
 // RunSpecification.MaximumTaskRetries/RunSpecification.RetryableErrors.
 type FailurePolicy struct {
+	// A List of ResubmissionDestinations that are evaluated in order from most to least important. The
+	// first ResubmissionDestination that matches the last TaskError that caused the Task to error will
+	// be used.
 	ResubmissionDestinations []ResubmissionDestination `json:"resubmissionDestinations"`
 }
 
 // Extends Instance to add fields specific to the Google Compute Engine (GCE) compute source.
 type GceInstance struct {
-	Preemptible       bool                              `json:"preemptible"`
-	Confidential      bool                              `json:"confidential"`
-	Id                optional.Optional[InstanceId]     `json:"id,omitzero"`
-	CreatedTime       optional.Optional[time.Time]      `json:"createdTime,omitzero"`
-	Provider          optional.Optional[CloudProvider]  `json:"provider,omitzero"`
-	InstanceType      optional.Optional[string]         `json:"instanceType,omitzero"`
-	Region            optional.Optional[string]         `json:"region,omitzero"`
-	Subregion         optional.Optional[string]         `json:"subregion,omitzero"`
-	ImageId           optional.Optional[string]         `json:"imageId,omitzero"`
-	Hostname          optional.Optional[string]         `json:"hostname,omitzero"`
-	PrivateIpAddress  optional.Optional[string]         `json:"privateIpAddress,omitzero"`
-	PublicIpAddress   optional.Optional[string]         `json:"publicIpAddress,omitzero"`
-	Spot              bool                              `json:"spot"`
-	Status            optional.Optional[InstanceStatus] `json:"status,omitzero"`
-	StatusChangedTime optional.Optional[time.Time]      `json:"statusChangedTime,omitzero"`
-	NextStatus        optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
+	Preemptible  bool `json:"preemptible"`
+	Confidential bool `json:"confidential"`
+
+	// The unique identifier for this instance formed from the YellowDog Compute Source ID and the
+	// provider supplied instance ID
+	Id optional.Optional[InstanceId] `json:"id,omitzero"`
+
+	// The date and time when this instance was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero"`
+
+	// The cloud provider that supplies this instance.
+	Provider optional.Optional[CloudProvider] `json:"provider,omitzero"`
+
+	// The machine type of this instance.
+	InstanceType optional.Optional[string] `json:"instanceType,omitzero"`
+
+	// The region where this instance is provisioned.
+	Region optional.Optional[string] `json:"region,omitzero"`
+
+	// The subregion where this instance is provisioned.
+	Subregion optional.Optional[string] `json:"subregion,omitzero"`
+
+	// The machine image ID used for this instance.
+	ImageId optional.Optional[string] `json:"imageId,omitzero"`
+
+	// The hostname of this instance.
+	Hostname optional.Optional[string] `json:"hostname,omitzero"`
+
+	// The private IP address of this instance.
+	PrivateIpAddress optional.Optional[string] `json:"privateIpAddress,omitzero"`
+
+	// The public IP address of this instance.
+	PublicIpAddress optional.Optional[string] `json:"publicIpAddress,omitzero"`
+
+	// Indicates if this instance was provisioned via spot pricing vs on-demand.
+	Spot bool `json:"spot"`
+
+	// The status of this instance.
+	Status optional.Optional[InstanceStatus] `json:"status,omitzero"`
+
+	// The date and time when the status last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero"`
+
+	// The next status of this instance when a status transition has been requested of the provider.
+	NextStatus optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
 }
 
 func (g *GceInstance) GetId() InstanceId { v, _ := g.Id.Get(); return v }
@@ -895,20 +1283,37 @@ func (g *GceInstance) GetId() InstanceId { v, _ := g.Id.Get(); return v }
 // Defines a source of compute composed of Google Compute Engine (GCE) instances organised into an
 // Instance Group.
 type GceInstanceGroupComputeSource struct {
-	Traits                    optional.Optional[ComputeSourceTraits]         `json:"traits,omitzero"`
-	Id                        optional.Optional[string]                      `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId             optional.Optional[string]                      `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                      string                                         `json:"name"`
-	Credential                string                                         `json:"credential"`
-	Limit                     int                                            `json:"limit"`
-	AssignPublicIp            bool                                           `json:"assignPublicIp"`
-	UserData                  optional.Optional[string]                      `json:"userData,omitzero"`
-	InstanceTags              map[string]string                              `json:"instanceTags,omitempty"`
-	BootVolumeSizeGb          optional.Optional[int]                         `json:"bootVolumeSizeGb,omitzero"`
-	SshKeys                   optional.Optional[string]                      `json:"sshKeys,omitzero"`
-	ServiceAccountEmail       optional.Optional[string]                      `json:"serviceAccountEmail,omitzero"`
-	Reservation               optional.Optional[string]                      `json:"reservation,omitzero"`
-	ReservationBound          bool                                           `json:"reservationBound"`
+	Traits        optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	Id            optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name          string                                 `json:"name"`
+	Credential    string                                 `json:"credential"`
+	Limit         int                                    `json:"limit"`
+
+	// Indicates if provisioned instances should be assigned public IP addresses.
+	AssignPublicIp bool `json:"assignPublicIp"`
+
+	UserData         optional.Optional[string] `json:"userData,omitzero"`
+	InstanceTags     map[string]string         `json:"instanceTags,omitempty"`
+	BootVolumeSizeGb optional.Optional[int]    `json:"bootVolumeSizeGb,omitzero"`
+
+	// A list of public SSH keys. If provided, instances will be accessible with the matching private
+	// keys through SSH.
+	SshKeys optional.Optional[string] `json:"sshKeys,omitzero"`
+
+	// The email of the service account to attach to provisioned instances, granting them access to
+	// other Google Cloud resources.
+	ServiceAccountEmail optional.Optional[string] `json:"serviceAccountEmail,omitzero"`
+
+	// The reservation to provision instances from: its name, or projects/PROJECT/reservations/NAME for
+	// one shared from another project.
+	Reservation optional.Optional[string] `json:"reservation,omitzero"`
+
+	// Indicates if instances should be reservation-bound, as a capacity block or calendar-mode future
+	// reservation requires. Requires reservation. Reservation-bound instances are deleted when the
+	// reservation ends.
+	ReservationBound bool `json:"reservationBound"`
+
 	Project                   string                                         `json:"project"`
 	Region                    string                                         `json:"region"`
 	Zone                      optional.Optional[string]                      `json:"zone,omitzero"`
@@ -938,42 +1343,66 @@ func (g *GceInstanceGroupComputeSource) GetName() string { return g.Name }
 // Defines a source of compute composed of Google Compute Engine (GCE) instances individually
 // provisioned.
 type GceInstancesComputeSource struct {
-	Traits                       optional.Optional[ComputeSourceTraits]         `json:"traits,omitzero"`
-	Id                           optional.Optional[string]                      `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId                optional.Optional[string]                      `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                         string                                         `json:"name"`
-	Credential                   string                                         `json:"credential"`
-	Limit                        int                                            `json:"limit"`
-	AssignPublicIp               bool                                           `json:"assignPublicIp"`
-	SpecifyMinimum               bool                                           `json:"specifyMinimum"`
-	CreateCompactPlacementPolicy optional.Optional[bool]                        `json:"createCompactPlacementPolicy,omitzero"`
-	UserData                     optional.Optional[string]                      `json:"userData,omitzero"`
-	InstanceTags                 map[string]string                              `json:"instanceTags,omitempty"`
-	BootVolumeSizeGb             optional.Optional[int]                         `json:"bootVolumeSizeGb,omitzero"`
-	SshKeys                      optional.Optional[string]                      `json:"sshKeys,omitzero"`
-	ServiceAccountEmail          optional.Optional[string]                      `json:"serviceAccountEmail,omitzero"`
-	Reservation                  optional.Optional[string]                      `json:"reservation,omitzero"`
-	ReservationBound             bool                                           `json:"reservationBound"`
-	Project                      string                                         `json:"project"`
-	Region                       string                                         `json:"region"`
-	Zone                         optional.Optional[string]                      `json:"zone,omitzero"`
-	MachineType                  string                                         `json:"machineType"`
-	Image                        string                                         `json:"image"`
-	Network                      optional.Optional[string]                      `json:"network,omitzero"`
-	Subnetwork                   optional.Optional[string]                      `json:"subnetwork,omitzero"`
-	Preemptible                  bool                                           `json:"preemptible"`
-	Spot                         bool                                           `json:"spot"`
-	Confidential                 bool                                           `json:"confidential"`
-	AcceleratorType              optional.Optional[string]                      `json:"acceleratorType,omitzero"`
-	AcceleratorCount             int                                            `json:"acceleratorCount"`
-	HostMaintenanceBehaviour     optional.Optional[GceHostMaintenanceBehaviour] `json:"hostMaintenanceBehaviour,omitzero"`
-	InstanceSummary              optional.Optional[InstanceSummary]             `json:"instanceSummary,omitzero" yd:"systemGenerated"`
-	Status                       optional.Optional[ComputeSourceStatus]         `json:"status,omitzero" yd:"systemGenerated"`
-	StatusMessage                optional.Optional[string]                      `json:"statusMessage,omitzero" yd:"systemGenerated"`
-	Exhaustion                   optional.Optional[ComputeSourceExhaustion]     `json:"exhaustion,omitzero" yd:"systemGenerated"`
-	SupportingResourceCreated    optional.Optional[bool]                        `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
-	Provider                     optional.Optional[CloudProvider]               `json:"provider,omitzero"`
-	InstancePricing              optional.Optional[InstancePricing]             `json:"instancePricing,omitzero"`
+	Traits        optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	Id            optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name          string                                 `json:"name"`
+	Credential    string                                 `json:"credential"`
+	Limit         int                                    `json:"limit"`
+
+	// Indicates if provisioned instances should be assigned public IP addresses.
+	AssignPublicIp bool `json:"assignPublicIp"`
+
+	// Indicates if YellowDog Compute should specify the minimum when requesting instances. NB: This can
+	// only be used with a limit set between 1..1000 If true, then no instances are provisioned unless
+	// all requested instances are available; otherwise, if false, YellowDog Compute will provision as
+	// many instances as possible up to the number requested from this compute source.
+	SpecifyMinimum bool `json:"specifyMinimum"`
+
+	// Indicates if instances should be provisioned using a compact placement policy.
+	CreateCompactPlacementPolicy optional.Optional[bool] `json:"createCompactPlacementPolicy,omitzero"`
+
+	UserData         optional.Optional[string] `json:"userData,omitzero"`
+	InstanceTags     map[string]string         `json:"instanceTags,omitempty"`
+	BootVolumeSizeGb optional.Optional[int]    `json:"bootVolumeSizeGb,omitzero"`
+
+	// A list of public SSH keys. If provided, instances will be accessible with the matching private
+	// keys through SSH.
+	SshKeys optional.Optional[string] `json:"sshKeys,omitzero"`
+
+	// The email of the service account to attach to provisioned instances, granting them access to
+	// other Google Cloud resources.
+	ServiceAccountEmail optional.Optional[string] `json:"serviceAccountEmail,omitzero"`
+
+	// The reservation to provision instances from: its name, or projects/PROJECT/reservations/NAME for
+	// one shared from another project.
+	Reservation optional.Optional[string] `json:"reservation,omitzero"`
+
+	// Indicates if instances should be reservation-bound, as a capacity block or calendar-mode future
+	// reservation requires. Requires reservation. Reservation-bound instances are deleted when the
+	// reservation ends.
+	ReservationBound bool `json:"reservationBound"`
+
+	Project                   string                                         `json:"project"`
+	Region                    string                                         `json:"region"`
+	Zone                      optional.Optional[string]                      `json:"zone,omitzero"`
+	MachineType               string                                         `json:"machineType"`
+	Image                     string                                         `json:"image"`
+	Network                   optional.Optional[string]                      `json:"network,omitzero"`
+	Subnetwork                optional.Optional[string]                      `json:"subnetwork,omitzero"`
+	Preemptible               bool                                           `json:"preemptible"`
+	Spot                      bool                                           `json:"spot"`
+	Confidential              bool                                           `json:"confidential"`
+	AcceleratorType           optional.Optional[string]                      `json:"acceleratorType,omitzero"`
+	AcceleratorCount          int                                            `json:"acceleratorCount"`
+	HostMaintenanceBehaviour  optional.Optional[GceHostMaintenanceBehaviour] `json:"hostMaintenanceBehaviour,omitzero"`
+	InstanceSummary           optional.Optional[InstanceSummary]             `json:"instanceSummary,omitzero" yd:"systemGenerated"`
+	Status                    optional.Optional[ComputeSourceStatus]         `json:"status,omitzero" yd:"systemGenerated"`
+	StatusMessage             optional.Optional[string]                      `json:"statusMessage,omitzero" yd:"systemGenerated"`
+	Exhaustion                optional.Optional[ComputeSourceExhaustion]     `json:"exhaustion,omitzero" yd:"systemGenerated"`
+	SupportingResourceCreated optional.Optional[bool]                        `json:"supportingResourceCreated,omitzero" yd:"systemGenerated"`
+	Provider                  optional.Optional[CloudProvider]               `json:"provider,omitzero"`
+	InstancePricing           optional.Optional[InstancePricing]             `json:"instancePricing,omitzero"`
 }
 
 func (g *GceInstancesComputeSource) GetId() string   { v, _ := g.Id.Get(); return v }
@@ -1003,18 +1432,35 @@ type GroupRole struct {
 
 // Represents the composite ID for an Instance
 type InstanceId struct {
-	SourceId   string `json:"sourceId"`
+	// The ID of the compute source from which this instance was provisioned.
+	SourceId string `json:"sourceId"`
+
+	// The provider supplied ID for this instance.
 	InstanceId string `json:"instanceId"`
 }
 
 // Provides summary counts for instances provisioned from a compute source.
 type InstanceSummary struct {
-	AliveCount      optional.Optional[int]       `json:"aliveCount,omitzero"`
-	StatusCounts    map[InstanceStatus]int       `json:"statusCounts,omitempty"`
-	RequestedCount  int                          `json:"requestedCount"`
-	ExpectedCount   int                          `json:"expectedCount"`
-	ExpiredCount    int                          `json:"expiredCount"`
-	TotalCount      int                          `json:"totalCount"`
+	AliveCount optional.Optional[int] `json:"aliveCount,omitzero"`
+
+	// A count of each status based on the non-expired instances that have been provisioned.
+	StatusCounts map[InstanceStatus]int `json:"statusCounts,omitempty"`
+
+	// The number of instances last requested from this compute source.
+	RequestedCount int `json:"requestedCount"`
+
+	// The number of alive instances expected from this compute source, based on existing instances and
+	// the most recent provision action.
+	ExpectedCount int `json:"expectedCount"`
+
+	// The count of TERMINATED instances that have expired and can no longer be retrieved from the
+	// platform.
+	ExpiredCount int `json:"expiredCount"`
+
+	// The total count of all instances provisioned from this compute source (including expired
+	// instances).
+	TotalCount int `json:"totalCount"`
+
 	LastUpdatedTime optional.Optional[time.Time] `json:"lastUpdatedTime,omitzero"`
 }
 
@@ -1069,38 +1515,84 @@ type LongRange struct {
 
 // Describes a machine software image, its capabilities and where it is available.
 type MachineImage struct {
-	Id                     optional.Optional[string]    `json:"id,omitzero" yd:"systemGenerated"`
-	Name                   string                       `json:"name"`
-	CreatedTime            optional.Optional[time.Time] `json:"createdTime,omitzero" yd:"systemGenerated"`
-	Provider               CloudProvider                `json:"provider"`
-	Regions                []string                     `json:"regions,omitempty"`
-	ProviderImageId        string                       `json:"providerImageId"`
-	OsType                 ImageOsType                  `json:"osType"`
-	SupportedInstanceTypes []string                     `json:"supportedInstanceTypes,omitempty"`
-	Metadata               map[string]string            `json:"metadata,omitempty"`
+	Id optional.Optional[string] `json:"id,omitzero" yd:"systemGenerated"`
+
+	// The machine image name
+	Name string `json:"name"`
+
+	// The date and time when this machine image record was first created. NB: This may not be
+	// indicative of the time the actual image was created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero" yd:"systemGenerated"`
+
+	// The compute provider in whose system the image is registered.
+	Provider CloudProvider `json:"provider"`
+
+	// The regions in which the image is registered. If null or empty then the image is assumed to be
+	// available in all regions.
+	Regions []string `json:"regions,omitempty"`
+
+	// The ID for the image in the compute provider's system.
+	ProviderImageId string `json:"providerImageId"`
+
+	// The image operating system type
+	OsType ImageOsType `json:"osType"`
+
+	// The instance types that can be used with the image in the cloud provider's system. If null or
+	// empty then the image is assumed to compatible with any instance type.
+	SupportedInstanceTypes []string `json:"supportedInstanceTypes,omitempty"`
+
+	// A map of user-definable key-value pairs to hold extra metadata properties related to the machine
+	// image.
+	Metadata map[string]string `json:"metadata,omitempty"`
 }
 
 // Defines a family of versions of machine image groups.
 type MachineImageFamily struct {
-	Id                    optional.Optional[string]    `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedTime           optional.Optional[time.Time] `json:"createdTime,omitzero" yd:"systemGenerated"`
-	Namespace             string                       `json:"namespace"`
-	Name                  string                       `json:"name"`
-	OsType                ImageOsType                  `json:"osType"`
-	Access                ImageAccess                  `json:"access" yd:"default=PRIVATE"`
-	MetadataSpecification map[string]string            `json:"metadataSpecification,omitempty"`
-	ImageGroups           []MachineImageGroup          `json:"imageGroups,omitempty"`
+	Id optional.Optional[string] `json:"id,omitzero" yd:"systemGenerated"`
+
+	// The date and time when this machine image family was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero" yd:"systemGenerated"`
+
+	// The user allocated namespace used to group machine image families and other objects together.
+	Namespace string `json:"namespace"`
+
+	// The user allocated name used to uniquely identify this machine image family within its namespace.
+	Name string `json:"name"`
+
+	// The operating system type of all images within this machine image family.
+	OsType ImageOsType `json:"osType"`
+
+	// The access level for this machine image family and any contained groups and images.
+	Access ImageAccess `json:"access" yd:"default=PRIVATE"`
+
+	// A map of user-definable key-value pairs used to specify metadata keys and, optionally, values
+	// required to be on all images within the machine image family.
+	MetadataSpecification map[string]string `json:"metadataSpecification,omitempty"`
+
+	// A list of the related machine image groups.
+	ImageGroups []MachineImageGroup `json:"imageGroups,omitempty"`
 }
 
 // Defines a group of functionally equivalent machine images across different provider/region
 // environments.
 type MachineImageGroup struct {
-	Id                    optional.Optional[string]    `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedTime           optional.Optional[time.Time] `json:"createdTime,omitzero" yd:"systemGenerated"`
-	Name                  string                       `json:"name"`
-	OsType                ImageOsType                  `json:"osType"`
-	MetadataSpecification map[string]string            `json:"metadataSpecification,omitempty"`
-	Images                []MachineImage               `json:"images,omitempty"`
+	Id optional.Optional[string] `json:"id,omitzero" yd:"systemGenerated"`
+
+	// The date and time when this machine image group was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero" yd:"systemGenerated"`
+
+	// The user allocated name used to uniquely identify this machine image group within its family.
+	Name string `json:"name"`
+
+	// The operating system type of all images within this machine image group.
+	OsType ImageOsType `json:"osType"`
+
+	// A map of user-definable key-value pairs used to specify metadata keys and, optionally, values
+	// required to be on all images within the machine image group.
+	MetadataSpecification map[string]string `json:"metadataSpecification,omitempty"`
+
+	// A list of functionally equivalent machine images
+	Images []MachineImage `json:"images,omitempty"`
 }
 
 type ModelException struct {
@@ -1124,18 +1616,42 @@ type NamespaceRef struct {
 
 // Describes an instance within a worker pool.
 type Node struct {
-	Id                    optional.Optional[string]                `json:"id,omitzero"`
-	WorkerPoolId          optional.Optional[string]                `json:"workerPoolId,omitzero"`
-	Details               optional.Optional[NodeDetails]           `json:"details,omitzero"`
-	Status                optional.Optional[NodeStatus]            `json:"status,omitzero"`
-	StatusChangedTime     optional.Optional[time.Time]             `json:"statusChangedTime,omitzero"`
-	RegisteredTime        optional.Optional[time.Time]             `json:"registeredTime,omitzero"`
-	DeregisteredTime      optional.Optional[time.Time]             `json:"deregisteredTime,omitzero"`
-	PreemptionWarningTime optional.Optional[time.Time]             `json:"preemptionWarningTime,omitzero"`
-	Workers               []Worker                                 `json:"workers,omitempty"`
-	ActionQueueStatus     optional.Optional[NodeActionQueueStatus] `json:"actionQueueStatus,omitzero"`
-	AgentVersion          optional.Optional[string]                `json:"agentVersion,omitzero"`
-	TaskGroupTaskQueues   map[string]NodeTaskQueue                 `json:"taskGroupTaskQueues,omitempty"`
+	// The ID of the node.
+	Id optional.Optional[string] `json:"id,omitzero"`
+
+	// The ID of the worker pool containing the node.
+	WorkerPoolId optional.Optional[string] `json:"workerPoolId,omitzero"`
+
+	// The details of the node.
+	Details optional.Optional[NodeDetails] `json:"details,omitzero"`
+
+	// The status of this instance.
+	Status optional.Optional[NodeStatus] `json:"status,omitzero"`
+
+	// The date and time when the status last changed.
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero"`
+
+	// The time when the node was registered.
+	RegisteredTime optional.Optional[time.Time] `json:"registeredTime,omitzero"`
+
+	// The time when the node was deregistered.
+	DeregisteredTime optional.Optional[time.Time] `json:"deregisteredTime,omitzero"`
+
+	// The time when the node notified of preemption.
+	PreemptionWarningTime optional.Optional[time.Time] `json:"preemptionWarningTime,omitzero"`
+
+	// The workers on this instance.
+	Workers []Worker `json:"workers,omitempty"`
+
+	// The status of the action queue for the node.
+	ActionQueueStatus optional.Optional[NodeActionQueueStatus] `json:"actionQueueStatus,omitzero"`
+
+	// The version of the agent running on the node.
+	AgentVersion optional.Optional[string] `json:"agentVersion,omitzero"`
+
+	// A map keyed on task group holding status information related to the task queues local to the
+	// node.
+	TaskGroupTaskQueues map[string]NodeTaskQueue `json:"taskGroupTaskQueues,omitempty"`
 }
 
 type NodeActionGroup struct {
@@ -1178,22 +1694,54 @@ type NodeCreateWorkersAction struct {
 
 // Describes the details of a worker pool node.
 type NodeDetails struct {
-	InstanceId         string                           `json:"instanceId"`
-	Provider           optional.Optional[CloudProvider] `json:"provider,omitzero"`
-	Region             optional.Optional[string]        `json:"region,omitzero"`
-	SourceName         optional.Optional[string]        `json:"sourceName,omitzero"`
-	SourceNumber       optional.Optional[int]           `json:"sourceNumber,omitzero"`
-	InstanceType       optional.Optional[string]        `json:"instanceType,omitzero"`
-	Hostname           optional.Optional[string]        `json:"hostname,omitzero"`
-	PrivateIpAddress   optional.Optional[string]        `json:"privateIpAddress,omitzero"`
-	PublicIpAddress    optional.Optional[string]        `json:"publicIpAddress,omitzero"`
-	Vcpus              optional.Optional[float64]       `json:"vcpus,omitzero"`
-	Ram                optional.Optional[float64]       `json:"ram,omitzero"`
-	SupportedTaskTypes []string                         `json:"supportedTaskTypes,omitempty"`
-	WorkerTag          optional.Optional[string]        `json:"workerTag,omitzero"`
-	NodeType           optional.Optional[string]        `json:"nodeType,omitzero"`
-	NodeSlot           optional.Optional[int]           `json:"nodeSlot,omitzero"`
-	Spot               optional.Optional[bool]          `json:"spot,omitzero"`
+	// The ID of the node's instance.
+	InstanceId string `json:"instanceId"`
+
+	// The provider of the node's instance.
+	Provider optional.Optional[CloudProvider] `json:"provider,omitzero"`
+
+	// The region in which the node's instance is running.
+	Region optional.Optional[string] `json:"region,omitzero"`
+
+	// The name of the compute source from which the node's instance was provisioned.
+	SourceName optional.Optional[string] `json:"sourceName,omitzero"`
+
+	// The number of the compute source based on its order within the parent compute requirement.
+	SourceNumber optional.Optional[int] `json:"sourceNumber,omitzero"`
+
+	// The instance type of the instance.
+	InstanceType optional.Optional[string] `json:"instanceType,omitzero"`
+
+	// The hostname of the instance.
+	Hostname optional.Optional[string] `json:"hostname,omitzero"`
+
+	// The private IP address of the instance.
+	PrivateIpAddress optional.Optional[string] `json:"privateIpAddress,omitzero"`
+
+	// The public IP address of the instance.
+	PublicIpAddress optional.Optional[string] `json:"publicIpAddress,omitzero"`
+
+	// The number of processors (threads) on the node's instance.
+	Vcpus optional.Optional[float64] `json:"vcpus,omitzero"`
+
+	// The amount of RAM in GB on the node's instance.
+	Ram optional.Optional[float64] `json:"ram,omitzero"`
+
+	// The task types supported by this node.
+	SupportedTaskTypes []string `json:"supportedTaskTypes,omitempty"`
+
+	// An optional tag value that can be used to constrain worker allocation.
+	WorkerTag optional.Optional[string] `json:"workerTag,omitzero"`
+
+	// The node type of this node if node types have been configured.
+	NodeType optional.Optional[string] `json:"nodeType,omitzero"`
+
+	// The slot number of this node within its node type if slot numbering has been configured.
+	NodeSlot optional.Optional[int] `json:"nodeSlot,omitzero"`
+
+	// Whether this Node is running on Spot compute. If it has not been possible to determine if the
+	// Node is running on Spot, this will be null.
+	Spot optional.Optional[bool] `json:"spot,omitzero"`
 }
 
 type NodeRunCommandAction struct {
@@ -1206,13 +1754,20 @@ type NodeRunCommandAction struct {
 
 // A summary of a group of nodes.
 type NodeSummary struct {
-	StatusCounts        map[NodeStatus]int64            `json:"statusCounts,omitempty"`
+	// The number of nodes in each status.
+	StatusCounts map[NodeStatus]int64 `json:"statusCounts,omitempty"`
+
+	// The number of nodes with each action queue status.
 	ActionQueueStatuses map[NodeActionQueueStatus]int64 `json:"actionQueueStatuses,omitempty"`
-	LastUpdatedTime     optional.Optional[time.Time]    `json:"lastUpdatedTime,omitzero"`
+
+	// The last time this summary was updated.
+	LastUpdatedTime optional.Optional[time.Time] `json:"lastUpdatedTime,omitzero"`
 }
 
 // Describes the current state of a node's local task queue for a specific task group.
 type NodeTaskQueue struct {
+	// A value between 0 and 1 showing the current utilisation as a percentage of time available spent
+	// working for the workers claimed for the task group on this node.
 	WorkerUtilisation float64 `json:"workerUtilisation"`
 }
 
@@ -1273,23 +1828,57 @@ type NumericAttributeValue struct {
 
 // Extends Instance to add fields specific to the OCI compute sources.
 type OciInstance struct {
-	CompartmentId     optional.Optional[string]         `json:"compartmentId,omitzero"`
-	FlexOcpus         optional.Optional[float32]        `json:"flexOcpus,omitzero"`
-	FlexRam           optional.Optional[float32]        `json:"flexRam,omitzero"`
-	Id                optional.Optional[InstanceId]     `json:"id,omitzero"`
-	CreatedTime       optional.Optional[time.Time]      `json:"createdTime,omitzero"`
-	Provider          optional.Optional[CloudProvider]  `json:"provider,omitzero"`
-	InstanceType      optional.Optional[string]         `json:"instanceType,omitzero"`
-	Region            optional.Optional[string]         `json:"region,omitzero"`
-	Subregion         optional.Optional[string]         `json:"subregion,omitzero"`
-	ImageId           optional.Optional[string]         `json:"imageId,omitzero"`
-	Hostname          optional.Optional[string]         `json:"hostname,omitzero"`
-	PrivateIpAddress  optional.Optional[string]         `json:"privateIpAddress,omitzero"`
-	PublicIpAddress   optional.Optional[string]         `json:"publicIpAddress,omitzero"`
-	Spot              bool                              `json:"spot"`
-	Status            optional.Optional[InstanceStatus] `json:"status,omitzero"`
-	StatusChangedTime optional.Optional[time.Time]      `json:"statusChangedTime,omitzero"`
-	NextStatus        optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
+	// The OCID of the compartment containing this instance.
+	CompartmentId optional.Optional[string] `json:"compartmentId,omitzero"`
+
+	// The number of OCPUs provisioned on this flex type instance.
+	FlexOcpus optional.Optional[float32] `json:"flexOcpus,omitzero"`
+
+	// The amount of ram in GB provisioned on this flex type instance.
+	FlexRam optional.Optional[float32] `json:"flexRam,omitzero"`
+
+	// The unique identifier for this instance formed from the YellowDog Compute Source ID and the
+	// provider supplied instance ID
+	Id optional.Optional[InstanceId] `json:"id,omitzero"`
+
+	// The date and time when this instance was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero"`
+
+	// The cloud provider that supplies this instance.
+	Provider optional.Optional[CloudProvider] `json:"provider,omitzero"`
+
+	// The machine type of this instance.
+	InstanceType optional.Optional[string] `json:"instanceType,omitzero"`
+
+	// The region where this instance is provisioned.
+	Region optional.Optional[string] `json:"region,omitzero"`
+
+	// The subregion where this instance is provisioned.
+	Subregion optional.Optional[string] `json:"subregion,omitzero"`
+
+	// The machine image ID used for this instance.
+	ImageId optional.Optional[string] `json:"imageId,omitzero"`
+
+	// The hostname of this instance.
+	Hostname optional.Optional[string] `json:"hostname,omitzero"`
+
+	// The private IP address of this instance.
+	PrivateIpAddress optional.Optional[string] `json:"privateIpAddress,omitzero"`
+
+	// The public IP address of this instance.
+	PublicIpAddress optional.Optional[string] `json:"publicIpAddress,omitzero"`
+
+	// Indicates if this instance was provisioned via spot pricing vs on-demand.
+	Spot bool `json:"spot"`
+
+	// The status of this instance.
+	Status optional.Optional[InstanceStatus] `json:"status,omitzero"`
+
+	// The date and time when the status last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero"`
+
+	// The next status of this instance when a status transition has been requested of the provider.
+	NextStatus optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
 }
 
 func (o *OciInstance) GetId() InstanceId { v, _ := o.Id.Get(); return v }
@@ -1297,23 +1886,46 @@ func (o *OciInstance) GetId() InstanceId { v, _ := o.Id.Get(); return v }
 // Defines a source of compute composed of OCI instances provisioned using the OCI Instance Pool
 // API.
 type OciInstancePoolComputeSource struct {
-	Traits                    optional.Optional[ComputeSourceTraits]     `json:"traits,omitzero"`
-	InstancePricing           optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
-	Id                        optional.Optional[string]                  `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId             optional.Optional[string]                  `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                      string                                     `json:"name"`
-	Credential                string                                     `json:"credential"`
-	SshKey                    optional.Optional[string]                  `json:"sshKey,omitzero"`
-	Region                    string                                     `json:"region"`
-	AvailabilityDomain        optional.Optional[string]                  `json:"availabilityDomain,omitzero"`
-	CompartmentId             string                                     `json:"compartmentId"`
-	ImageId                   string                                     `json:"imageId"`
-	Shape                     string                                     `json:"shape"`
-	FlexOcpus                 optional.Optional[float32]                 `json:"flexOcpus,omitzero"`
-	FlexRam                   optional.Optional[float32]                 `json:"flexRam,omitzero"`
-	SubnetId                  string                                     `json:"subnetId"`
-	Limit                     int                                        `json:"limit"`
-	AssignPublicIp            bool                                       `json:"assignPublicIp"`
+	Traits          optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	InstancePricing optional.Optional[InstancePricing]     `json:"instancePricing,omitzero"`
+	Id              optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId   optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name            string                                 `json:"name"`
+	Credential      string                                 `json:"credential"`
+
+	// The public SSH key. If provided, instances will be accessible with the matching private key
+	// through SSH.
+	SshKey optional.Optional[string] `json:"sshKey,omitzero"`
+
+	// The OCI region where instances will be provisioned.
+	Region string `json:"region"`
+
+	// The OCI availability domain where instances will be provisioned.
+	AvailabilityDomain optional.Optional[string] `json:"availabilityDomain,omitzero"`
+
+	// The OCI compartment ID (ocid) where instances will be provisioned.
+	CompartmentId string `json:"compartmentId"`
+
+	// The region-specific OCI Image ID (ocid) for the image to use for the provisioned instances. In a
+	// compute source template, this may instead be the ID of a MachineImage, MachineImageGroup or
+	// MachineImageFamily, resolved to a matching OCI Image ID (ocid) when a compute requirement is
+	// provisioned from the template, or "*" for the image to be supplied by the compute requirement
+	// template or when provisioning from it. A value in a compute source template is not checked until
+	// a compute requirement is provisioned from it.
+	ImageId string `json:"imageId"`
+
+	Shape     string                     `json:"shape"`
+	FlexOcpus optional.Optional[float32] `json:"flexOcpus,omitzero"`
+	FlexRam   optional.Optional[float32] `json:"flexRam,omitzero"`
+
+	// The region-specific OCI Subnet ID (ocid) for the subnet to use for the provisioned instances.
+	SubnetId string `json:"subnetId"`
+
+	Limit int `json:"limit"`
+
+	// Indicates if provisioned instances should be assigned public IP addresses.
+	AssignPublicIp bool `json:"assignPublicIp"`
+
 	CreateClusterNetwork      optional.Optional[bool]                    `json:"createClusterNetwork,omitzero"`
 	UserData                  optional.Optional[string]                  `json:"userData,omitzero"`
 	InstanceTags              map[string]string                          `json:"instanceTags,omitempty"`
@@ -1331,33 +1943,56 @@ func (o *OciInstancePoolComputeSource) GetName() string { return o.Name }
 
 // Defines a source of compute composed of OCI instances provisioned individually.
 type OciInstancesComputeSource struct {
-	Traits                    optional.Optional[ComputeSourceTraits]     `json:"traits,omitzero"`
-	InstancePricing           optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
-	SupportingResourceCreated optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero"`
-	Id                        optional.Optional[string]                  `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId             optional.Optional[string]                  `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                      string                                     `json:"name"`
-	Credential                string                                     `json:"credential"`
-	SshKey                    optional.Optional[string]                  `json:"sshKey,omitzero"`
-	Region                    string                                     `json:"region"`
-	AvailabilityDomain        optional.Optional[string]                  `json:"availabilityDomain,omitzero"`
-	CompartmentId             string                                     `json:"compartmentId"`
-	ImageId                   string                                     `json:"imageId"`
-	Shape                     string                                     `json:"shape"`
-	FlexOcpus                 optional.Optional[float32]                 `json:"flexOcpus,omitzero"`
-	FlexRam                   optional.Optional[float32]                 `json:"flexRam,omitzero"`
-	Preemptible               bool                                       `json:"preemptible"`
-	SubnetId                  string                                     `json:"subnetId"`
-	Limit                     int                                        `json:"limit"`
-	AssignPublicIp            bool                                       `json:"assignPublicIp"`
-	UserData                  optional.Optional[string]                  `json:"userData,omitzero"`
-	InstanceTags              map[string]string                          `json:"instanceTags,omitempty"`
-	BootVolumeSizeGb          optional.Optional[int]                     `json:"bootVolumeSizeGb,omitzero"`
-	InstanceSummary           optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
-	Status                    optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
-	StatusMessage             optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
-	Exhaustion                optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
-	Provider                  optional.Optional[CloudProvider]           `json:"provider,omitzero"`
+	Traits                    optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	InstancePricing           optional.Optional[InstancePricing]     `json:"instancePricing,omitzero"`
+	SupportingResourceCreated optional.Optional[bool]                `json:"supportingResourceCreated,omitzero"`
+	Id                        optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId             optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name                      string                                 `json:"name"`
+	Credential                string                                 `json:"credential"`
+
+	// The public SSH key. If provided, instances will be accessible with the matching private key
+	// through SSH.
+	SshKey optional.Optional[string] `json:"sshKey,omitzero"`
+
+	// The OCI region where instances will be provisioned.
+	Region string `json:"region"`
+
+	// The OCI availability domain where instances will be provisioned.
+	AvailabilityDomain optional.Optional[string] `json:"availabilityDomain,omitzero"`
+
+	// The OCI compartment ID (ocid) where instances will be provisioned.
+	CompartmentId string `json:"compartmentId"`
+
+	// The region-specific OCI Image ID (ocid) for the image to use for the provisioned instances. In a
+	// compute source template, this may instead be the ID of a MachineImage, MachineImageGroup or
+	// MachineImageFamily, resolved to a matching OCI Image ID (ocid) when a compute requirement is
+	// provisioned from the template, or "*" for the image to be supplied by the compute requirement
+	// template or when provisioning from it. A value in a compute source template is not checked until
+	// a compute requirement is provisioned from it.
+	ImageId string `json:"imageId"`
+
+	Shape       string                     `json:"shape"`
+	FlexOcpus   optional.Optional[float32] `json:"flexOcpus,omitzero"`
+	FlexRam     optional.Optional[float32] `json:"flexRam,omitzero"`
+	Preemptible bool                       `json:"preemptible"`
+
+	// The region-specific OCI Subnet ID (ocid) for the subnet to use for the provisioned instances.
+	SubnetId string `json:"subnetId"`
+
+	Limit int `json:"limit"`
+
+	// Indicates if provisioned instances should be assigned public IP addresses.
+	AssignPublicIp bool `json:"assignPublicIp"`
+
+	UserData         optional.Optional[string]                  `json:"userData,omitzero"`
+	InstanceTags     map[string]string                          `json:"instanceTags,omitempty"`
+	BootVolumeSizeGb optional.Optional[int]                     `json:"bootVolumeSizeGb,omitzero"`
+	InstanceSummary  optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
+	Status           optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
+	StatusMessage    optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
+	Exhaustion       optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
+	Provider         optional.Optional[CloudProvider]           `json:"provider,omitzero"`
 }
 
 func (o *OciInstancesComputeSource) GetId() string   { v, _ := o.Id.Get(); return v }
@@ -1385,18 +2020,20 @@ type ProviderRegionNodeSummary struct {
 }
 
 type ProvisionedWorkerPool struct {
-	Id                   optional.Optional[string]                          `json:"id,omitzero" yd:"systemGenerated"`
-	Name                 optional.Optional[string]                          `json:"name,omitzero"`
-	Namespace            optional.Optional[string]                          `json:"namespace,omitzero"`
-	CreatedTime          optional.Optional[time.Time]                       `json:"createdTime,omitzero" yd:"systemGenerated"`
-	Status               optional.Optional[WorkerPoolStatus]                `json:"status,omitzero" yd:"systemGenerated"`
-	StatusChangedTime    optional.Optional[time.Time]                       `json:"statusChangedTime,omitzero" yd:"systemGenerated"`
-	ExpectedNodeCount    int                                                `json:"expectedNodeCount" yd:"systemGenerated"`
-	AwaitingNodes        bool                                               `json:"awaitingNodes" yd:"systemGenerated"`
-	WorkerSummary        optional.Optional[WorkerSummary]                   `json:"workerSummary,omitzero" yd:"systemGenerated"`
-	NodeSummary          optional.Optional[NodeSummary]                     `json:"nodeSummary,omitzero" yd:"systemGenerated"`
-	Properties           optional.Optional[ProvisionedWorkerPoolProperties] `json:"properties,omitzero"`
-	ComputeRequirementId optional.Optional[string]                          `json:"computeRequirementId,omitzero" yd:"systemGenerated"`
+	Id                optional.Optional[string]                          `json:"id,omitzero" yd:"systemGenerated"`
+	Name              optional.Optional[string]                          `json:"name,omitzero"`
+	Namespace         optional.Optional[string]                          `json:"namespace,omitzero"`
+	CreatedTime       optional.Optional[time.Time]                       `json:"createdTime,omitzero" yd:"systemGenerated"`
+	Status            optional.Optional[WorkerPoolStatus]                `json:"status,omitzero" yd:"systemGenerated"`
+	StatusChangedTime optional.Optional[time.Time]                       `json:"statusChangedTime,omitzero" yd:"systemGenerated"`
+	ExpectedNodeCount int                                                `json:"expectedNodeCount" yd:"systemGenerated"`
+	AwaitingNodes     bool                                               `json:"awaitingNodes" yd:"systemGenerated"`
+	WorkerSummary     optional.Optional[WorkerSummary]                   `json:"workerSummary,omitzero" yd:"systemGenerated"`
+	NodeSummary       optional.Optional[NodeSummary]                     `json:"nodeSummary,omitzero" yd:"systemGenerated"`
+	Properties        optional.Optional[ProvisionedWorkerPoolProperties] `json:"properties,omitzero"`
+
+	// The ID of the compute requirement used to provision the compute resource.
+	ComputeRequirementId optional.Optional[string] `json:"computeRequirementId,omitzero" yd:"systemGenerated"`
 }
 
 func (p *ProvisionedWorkerPool) GetId() string        { v, _ := p.Id.Get(); return v }
@@ -1406,16 +2043,35 @@ func (p *ProvisionedWorkerPool) GetNamespace() string { v, _ := p.Namespace.Get(
 // Defines properties to determine the behaviour that the Scheduler service should use when managing
 // a provisioned worker pool.
 type ProvisionedWorkerPoolProperties struct {
-	CreateNodeWorkers    optional.Optional[NodeWorkerTarget]            `json:"createNodeWorkers,omitzero"`
-	MinNodes             optional.Optional[int]                         `json:"minNodes,omitzero"`
-	MaxNodes             optional.Optional[int]                         `json:"maxNodes,omitzero"`
-	NodeBootTimeout      optional.Optional[Duration]                    `json:"nodeBootTimeout,omitzero"`
-	IdleNodeShutdown     optional.Optional[AutoShutdown]                `json:"idleNodeShutdown,omitzero"`
-	IdlePoolShutdown     optional.Optional[AutoShutdown]                `json:"idlePoolShutdown,omitzero"`
-	WorkerTag            optional.Optional[string]                      `json:"workerTag,omitzero"`
-	ProvisioningPriority float64                                        `json:"provisioningPriority"`
-	NodeConfiguration    optional.Optional[WorkerPoolNodeConfiguration] `json:"nodeConfiguration,omitzero"`
-	MetricsEnabled       optional.Optional[bool]                        `json:"metricsEnabled,omitzero"`
+	// How many workers to create on each node.
+	CreateNodeWorkers optional.Optional[NodeWorkerTarget] `json:"createNodeWorkers,omitzero"`
+
+	// The minimum number of nodes that the worker pool can be scaled down to.
+	MinNodes optional.Optional[int] `json:"minNodes,omitzero"`
+
+	// The maximum number of nodes that the worker pool can be scaled up to.
+	MaxNodes optional.Optional[int] `json:"maxNodes,omitzero"`
+
+	// The time given for a node to be registered before it is considered to have failed.
+	NodeBootTimeout optional.Optional[Duration] `json:"nodeBootTimeout,omitzero"`
+
+	// Determines the auto shutdown behaviour applied for idle nodes.
+	IdleNodeShutdown optional.Optional[AutoShutdown] `json:"idleNodeShutdown,omitzero"`
+
+	// Determines the auto shutdown behaviour applied for an idle pool.
+	IdlePoolShutdown optional.Optional[AutoShutdown] `json:"idlePoolShutdown,omitzero"`
+
+	// An optional tag value that will be attached to all workers in this pool and used to constrain
+	// worker allocation.
+	WorkerTag optional.Optional[string] `json:"workerTag,omitzero"`
+
+	// The priority of the worker pool when choosing which worker pools to upscale for the same demand.
+	// Worker pools with a higher provisioning priority are upscaled first. Defaults to 0 and may be
+	// negative. Can only be set when the worker pool is provisioned and cannot be changed afterwards.
+	ProvisioningPriority float64 `json:"provisioningPriority"`
+
+	NodeConfiguration optional.Optional[WorkerPoolNodeConfiguration] `json:"nodeConfiguration,omitzero"`
+	MetricsEnabled    optional.Optional[bool]                        `json:"metricsEnabled,omitzero"`
 }
 
 type RequirementAllowance struct {
@@ -1464,22 +2120,46 @@ func (r *RequirementsAllowance) GetId() string { v, _ := r.Id.Get(); return v }
 // TaskGroup. If the destination TaskGroup does not exist in the same WorkRequirement, or is no
 // longer able to accept tasks, the task is then set to TaskStatusFailed.
 type ResubmissionDestination struct {
-	DestinationTaskGroup string                                          `json:"destinationTaskGroup"`
-	ResubmitErrors       optional.Optional[Selection[TaskErrorSelector]] `json:"resubmitErrors,omitzero"`
+	// Name of the TaskGroup to which any matching tasks that fail should be resubmitted.
+	DestinationTaskGroup string `json:"destinationTaskGroup"`
+
+	// Optional Selection to determine which Tasks are eligible to be resubmitted to the to destination
+	// TaskGroup. If no Selection is specified, all errors will match. Make sure to only omit
+	// ResubmitErrors if this is the last ResubmissionDestination in the FailurePolicy, otherwise and
+	// proceeding ResubmissionDestinations will be unreachable.
+	//
+	// The TaskErrorSelector will be applied to the last seen error.
+	ResubmitErrors optional.Optional[Selection[TaskErrorSelector]] `json:"resubmitErrors,omitzero"`
 }
 
 // Policy that can be specified in a RunSpecification to control how many times a Task can retry in
 // the event that an attempt to execute the Task errors.
 type RetryPolicy struct {
-	MaxRetries  int                                             `json:"maxRetries"`
+	// The maximum number of times a Task can be retried. The maximum total number of attempts will
+	// always be `maxRetries + 1` because the first attempt is not a retry. Must be 0 or higher. Zero is
+	// allowed if you want to be explicit, and to make it easy to change the number of retries without
+	// having to omit the policy. Specifying zero is effectively the same as having no RetryPolicy.
+	MaxRetries int `json:"maxRetries"`
+
+	// Optional Selection which, if specified, only allows attempts matching the Selection to be
+	// retried. Note that it is only the TaskError from the most recent attempt that is evaluated by the
+	// Selection.
 	RetryErrors optional.Optional[Selection[TaskErrorSelector]] `json:"retryErrors,omitzero"`
 }
 
 // Defines properties that control services client retry behaviour
 type RetryProperties struct {
-	MaxAttempts     int      `json:"maxAttempts" yd:"default=3"`
+	// The maximum number of retries after the initial request fails. A request is sent at most
+	// maxAttempts + 1 times before retries are exhausted.
+	MaxAttempts int `json:"maxAttempts" yd:"default=3"`
+
+	// The initial interval before the first retry attempt. With Full Jitter applied, the actual
+	// interval of the first retry is anywhere between 0 and this value. Subsequent retry intervals grow
+	// exponentially.
 	InitialInterval Duration `json:"initialInterval" yd:"default=10s"`
-	MaxInterval     Duration `json:"maxInterval" yd:"default=1m"`
+
+	// The maximum interval between retry attempts.
+	MaxInterval Duration `json:"maxInterval" yd:"default=1m"`
 }
 
 type Role struct {
@@ -1497,24 +2177,76 @@ type RoleSummary struct {
 // Specifies the behaviours to be used by the YellowDog Scheduler when executing Tasks within the
 // associated TaskGroup.
 type RunSpecification struct {
-	InstanceTypes             []string                                     `json:"instanceTypes,omitempty"`
+	// The machine instance types that can be used to execute tasks
+	InstanceTypes []string `json:"instanceTypes,omitempty"`
+
+	// The preferred InstancePricing of the machine instances to use.
 	InstancePricingPreference optional.Optional[InstancePricingPreference] `json:"instancePricingPreference,omitzero"`
-	Vcpus                     optional.Optional[DoubleRange]               `json:"vcpus,omitzero"`
-	Ram                       optional.Optional[DoubleRange]               `json:"ram,omitzero"`
-	TaskTypes                 []string                                     `json:"taskTypes"`
-	MinWorkers                optional.Optional[int]                       `json:"minWorkers,omitzero"`
-	MaxWorkers                optional.Optional[int]                       `json:"maxWorkers,omitzero"`
-	TasksPerWorker            optional.Optional[int]                       `json:"tasksPerWorker,omitzero"`
-	MaximumTaskRetries        optional.Optional[int]                       `json:"maximumTaskRetries,omitzero"`
-	TaskTimeout               optional.Optional[Duration]                  `json:"taskTimeout,omitzero"`
-	Providers                 []CloudProvider                              `json:"providers,omitempty"`
-	Regions                   []string                                     `json:"regions,omitempty"`
-	WorkerTags                []string                                     `json:"workerTags,omitempty"`
-	Namespaces                []string                                     `json:"namespaces,omitempty"`
-	RetryableErrors           []TaskErrorMatcher                           `json:"retryableErrors,omitempty"`
-	DisablePreallocation      optional.Optional[bool]                      `json:"disablePreallocation,omitzero"`
-	RetryPolicy               optional.Optional[RetryPolicy]               `json:"retryPolicy,omitzero"`
-	FailurePolicy             optional.Optional[FailurePolicy]             `json:"failurePolicy,omitzero"`
+
+	// Range constraint on number of vCPUs that are required to execute tasks
+	Vcpus optional.Optional[DoubleRange] `json:"vcpus,omitzero"`
+
+	// Range constraint on GB of RAM that are required to execute tasks
+	Ram optional.Optional[DoubleRange] `json:"ram,omitzero"`
+
+	// The task types that will be used in the associated TaskGroup.
+	TaskTypes []string `json:"taskTypes"`
+
+	// The minimum number of Workers that the YellowDog Scheduler aims to keep claimed for the
+	// associated TaskGroup while it is TaskGroupStatusRunning. This does not delay the TaskGroup
+	// starting, and is no longer applied once the TaskGroup is TaskGroupStatusFinishing.
+	MinWorkers optional.Optional[int] `json:"minWorkers,omitzero"`
+
+	// The maximum number of Workers that can be claimed for the associated TaskGroup.
+	MaxWorkers optional.Optional[int] `json:"maxWorkers,omitzero"`
+
+	// Determines the number of worker claims based on splitting the number of unfinished tasks across
+	// workers. This is only used until the YellowDog Scheduler has estimated how long the associated
+	// TaskGroup's tasks take, after which claims are sized from that estimate instead.
+	TasksPerWorker optional.Optional[int] `json:"tasksPerWorker,omitzero"`
+
+	// The maximum number of times a task can be retried after it has failed.
+	//
+	// To restrict which tasks can be retried based on the last error that was encountered, see
+	// RetryableErrors
+	//
+	// Deprecated: Use RetryPolicy instead
+	MaximumTaskRetries optional.Optional[int] `json:"maximumTaskRetries,omitzero"`
+
+	// The maximum time that a worker should attempt to execute a task for before failing it. NB: This
+	// value can be overridden on individual tasks when they are added.
+	TaskTimeout optional.Optional[Duration] `json:"taskTimeout,omitzero"`
+
+	// Constrains the YellowDog Scheduler to only execute tasks from the associated TaskGroup on the
+	// specified providers.
+	Providers []CloudProvider `json:"providers,omitempty"`
+
+	// Constrains the YellowDog Scheduler to only execute tasks from the associated TaskGroup in the
+	// specified regions.
+	Regions []string `json:"regions,omitempty"`
+
+	// Constrains the YellowDog Scheduler to only execute tasks from the associated TaskGroup on workers
+	// with a matching tag value.
+	WorkerTags []string `json:"workerTags,omitempty"`
+
+	// Constrains the YellowDog Scheduler to only execute tasks from the associated TaskGroup on nodes
+	// from worker pools in the specified namespaces.
+	Namespaces []string `json:"namespaces,omitempty"`
+
+	// Defines the errors that should result in a task retrying if encountered.
+	//
+	// Deprecated: Use RetryPolicy instead
+	RetryableErrors []TaskErrorMatcher `json:"retryableErrors,omitempty"`
+
+	// If true, tasks are only allocated to nodes as workers become idle and are not queued on the node.
+	DisablePreallocation optional.Optional[bool] `json:"disablePreallocation,omitzero"`
+
+	// A RetryPolicy for Tasks. This must not be used in combination with the deprecated RetryableErrors
+	// or MaximumTaskRetries.
+	RetryPolicy optional.Optional[RetryPolicy] `json:"retryPolicy,omitzero"`
+
+	// An optional FailurePolicy for Tasks.
+	FailurePolicy optional.Optional[FailurePolicy] `json:"failurePolicy,omitzero"`
 }
 
 // A selection of elements defined by an includes list, an excludes list, or both.
@@ -1528,58 +2260,118 @@ type RunSpecification struct {
 //     matched.
 //   - Neither specified both lists are empty; the selection is invalid.
 type Selection[T any] struct {
+	// Elements to include in the selection.
+	//
+	// When non-empty, only elements present in this list are candidates for matching (subject to
+	// further filtering by Excludes).
 	Includes []T `json:"includes,omitempty"`
+
+	// Elements to exclude from the selection.
+	//
+	// When Includes is empty, this list defines the set of elements that are not matched. When Includes
+	// is non-empty, elements present in both lists are removed from the effective include set.
 	Excludes []T `json:"excludes,omitempty"`
 }
 
 // Defines a set of URLs and request retry settings to be used to connect to YellowDog Platform
 // Services.
 type ServicesSchema struct {
-	Retry               RetryProperties             `json:"retry"`
-	DefaultUrl          optional.Optional[string]   `json:"defaultUrl,omitzero"`
-	AccountServiceUrl   optional.Optional[string]   `json:"accountServiceUrl,omitzero"`
-	ComputeServiceUrl   optional.Optional[string]   `json:"computeServiceUrl,omitzero"`
-	LogServiceUrl       optional.Optional[string]   `json:"logServiceUrl,omitzero"`
-	ImagesServiceUrl    optional.Optional[string]   `json:"imagesServiceUrl,omitzero"`
-	SchedulerServiceUrl optional.Optional[string]   `json:"schedulerServiceUrl,omitzero"`
-	UsageServiceUrl     optional.Optional[string]   `json:"usageServiceUrl,omitzero"`
-	CloudInfoServiceUrl optional.Optional[string]   `json:"cloudInfoServiceUrl,omitzero"`
-	MetricsServiceUrl   optional.Optional[string]   `json:"metricsServiceUrl,omitzero"`
-	ConnectionTimeout   optional.Optional[Duration] `json:"connectionTimeout,omitzero" yd:"default=90s"`
-	RequestTimeout      optional.Optional[Duration] `json:"requestTimeout,omitzero" yd:"default=90s"`
+	Retry RetryProperties `json:"retry"`
+
+	// The default base URL where services are located. This is the YellowDog Cell URL rather than a
+	// service specific path.
+	DefaultUrl optional.Optional[string] `json:"defaultUrl,omitzero"`
+
+	// The base URL where the Account service is located. This is the YellowDog Cell URL rather than a
+	// service specific path.
+	AccountServiceUrl optional.Optional[string] `json:"accountServiceUrl,omitzero"`
+
+	// The base URL where the Compute service is located. This is the YellowDog Cell URL rather than a
+	// service specific path.
+	ComputeServiceUrl optional.Optional[string] `json:"computeServiceUrl,omitzero"`
+
+	// The base URL where the Log service is located. This is the YellowDog Cell URL rather than a
+	// service specific path.
+	LogServiceUrl optional.Optional[string] `json:"logServiceUrl,omitzero"`
+
+	// The base URL where the Images service is located. This is the YellowDog Cell URL rather than a
+	// service specific path.
+	ImagesServiceUrl optional.Optional[string] `json:"imagesServiceUrl,omitzero"`
+
+	// The base URL where the Scheduler service is located. This is the YellowDog Cell URL rather than a
+	// service specific path.
+	SchedulerServiceUrl optional.Optional[string] `json:"schedulerServiceUrl,omitzero"`
+
+	// The base URL where the Usage service is located. This is the YellowDog Cell URL rather than a
+	// service specific path.
+	UsageServiceUrl optional.Optional[string] `json:"usageServiceUrl,omitzero"`
+
+	// The base URL where the Cloud Info service is located. This is the YellowDog Cell URL rather than
+	// a service specific path.
+	CloudInfoServiceUrl optional.Optional[string] `json:"cloudInfoServiceUrl,omitzero"`
+
+	// The base URL where the Metrics service is located. This is the YellowDog Cell URL rather than a
+	// service specific path.
+	MetricsServiceUrl optional.Optional[string] `json:"metricsServiceUrl,omitzero"`
+
+	// The timeout for establishing a TCP connection to a YellowDog Platform service. Defaults to
+	// ServicesSchemaDefaultConnectionTimeout. Set to null to disable the connection timeout.
+	ConnectionTimeout optional.Optional[Duration] `json:"connectionTimeout,omitzero" yd:"default=90s"`
+
+	// The maximum time to wait for a response from a YellowDog Platform service. A request fails if the
+	// service does not start to respond within this time. Depending on the SDK and the runtime it runs
+	// on, it can also fail if the rest of the response is slow to arrive. Subscriptions to updates are
+	// not subject to this timeout. Defaults to ServicesSchemaDefaultRequestTimeout. Set to null to
+	// disable the request timeout.
+	RequestTimeout optional.Optional[Duration] `json:"requestTimeout,omitzero" yd:"default=90s"`
 }
 
 // Defines a simulated source of compute that can be used to test the YellowDog Compute system.
 type SimulatorComputeSource struct {
-	Traits                                   optional.Optional[ComputeSourceTraits]     `json:"traits,omitzero"`
-	Provider                                 optional.Optional[CloudProvider]           `json:"provider,omitzero"`
-	InstancePricing                          optional.Optional[InstancePricing]         `json:"instancePricing,omitzero"`
-	Subregion                                optional.Optional[string]                  `json:"subregion,omitzero"`
-	UserData                                 optional.Optional[string]                  `json:"userData,omitzero"`
-	SupportingResourceCreated                optional.Optional[bool]                    `json:"supportingResourceCreated,omitzero"`
-	Id                                       optional.Optional[string]                  `json:"id,omitzero" yd:"systemGenerated"`
-	CreatedFromId                            optional.Optional[string]                  `json:"createdFromId,omitzero" yd:"systemGenerated"`
-	Name                                     string                                     `json:"name"`
-	Credential                               optional.Optional[string]                  `json:"credential,omitzero"`
-	Region                                   string                                     `json:"region" yd:"default=sim-region"`
-	InstanceType                             string                                     `json:"instanceType" yd:"default=sim-instance"`
-	ImageId                                  string                                     `json:"imageId" yd:"default=sim-image"`
-	InstanceTags                             map[string]string                          `json:"instanceTags,omitempty"`
-	BootVolumeSizeGb                         optional.Optional[int]                     `json:"bootVolumeSizeGb,omitzero"`
-	ImplicitCapacity                         optional.Optional[int]                     `json:"implicitCapacity,omitzero"`
-	InstanceStartupTimeSeconds               int                                        `json:"instanceStartupTimeSeconds"`
-	InstanceStartupTimeVariance              float32                                    `json:"instanceStartupTimeVariance"`
-	InstanceShutdownTimeSeconds              int                                        `json:"instanceShutdownTimeSeconds"`
-	InstanceShutdownTimeVariance             float32                                    `json:"instanceShutdownTimeVariance"`
-	UnexpectedInstanceTerminationProbability float32                                    `json:"unexpectedInstanceTerminationProbability"`
-	FailOnRequestAllInstances                bool                                       `json:"failOnRequestAllInstances"`
-	FailOnProvision                          bool                                       `json:"failOnProvision"`
-	ReportSupportingResourcesExist           bool                                       `json:"reportSupportingResourcesExist"`
-	Limit                                    int                                        `json:"limit"`
-	InstanceSummary                          optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
-	Status                                   optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
-	StatusMessage                            optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
-	Exhaustion                               optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
+	Traits                    optional.Optional[ComputeSourceTraits] `json:"traits,omitzero"`
+	Provider                  optional.Optional[CloudProvider]       `json:"provider,omitzero"`
+	InstancePricing           optional.Optional[InstancePricing]     `json:"instancePricing,omitzero"`
+	Subregion                 optional.Optional[string]              `json:"subregion,omitzero"`
+	UserData                  optional.Optional[string]              `json:"userData,omitzero"`
+	SupportingResourceCreated optional.Optional[bool]                `json:"supportingResourceCreated,omitzero"`
+	Id                        optional.Optional[string]              `json:"id,omitzero" yd:"systemGenerated"`
+	CreatedFromId             optional.Optional[string]              `json:"createdFromId,omitzero" yd:"systemGenerated"`
+	Name                      string                                 `json:"name"`
+	Credential                optional.Optional[string]              `json:"credential,omitzero"`
+	Region                    string                                 `json:"region" yd:"default=sim-region"`
+	InstanceType              string                                 `json:"instanceType" yd:"default=sim-instance"`
+	ImageId                   string                                 `json:"imageId" yd:"default=sim-image"`
+	InstanceTags              map[string]string                      `json:"instanceTags,omitempty"`
+	BootVolumeSizeGb          optional.Optional[int]                 `json:"bootVolumeSizeGb,omitzero"`
+
+	// The implicit capacity of this source that is not directly discoverable by the compute service,
+	// independent of limit.
+	ImplicitCapacity optional.Optional[int] `json:"implicitCapacity,omitzero"`
+
+	// The simulated startup time for an instance.
+	InstanceStartupTimeSeconds int `json:"instanceStartupTimeSeconds"`
+
+	// A variance multiplier (from 0 to 1) applied randomly to the instance startup time.
+	InstanceStartupTimeVariance float32 `json:"instanceStartupTimeVariance"`
+
+	// The simulated shutdown time for an instance.
+	InstanceShutdownTimeSeconds int `json:"instanceShutdownTimeSeconds"`
+
+	// A variance multiplier (from 0 to 1) applied randomly to the instance shutdown time.
+	InstanceShutdownTimeVariance float32 `json:"instanceShutdownTimeVariance"`
+
+	// The probability (from 0 to 1) that any instance will be unexpectedly terminated whenever it is
+	// refreshed.
+	UnexpectedInstanceTerminationProbability float32 `json:"unexpectedInstanceTerminationProbability"`
+
+	FailOnRequestAllInstances      bool                                       `json:"failOnRequestAllInstances"`
+	FailOnProvision                bool                                       `json:"failOnProvision"`
+	ReportSupportingResourcesExist bool                                       `json:"reportSupportingResourcesExist"`
+	Limit                          int                                        `json:"limit"`
+	InstanceSummary                optional.Optional[InstanceSummary]         `json:"instanceSummary,omitzero" yd:"systemGenerated"`
+	Status                         optional.Optional[ComputeSourceStatus]     `json:"status,omitzero" yd:"systemGenerated"`
+	StatusMessage                  optional.Optional[string]                  `json:"statusMessage,omitzero" yd:"systemGenerated"`
+	Exhaustion                     optional.Optional[ComputeSourceExhaustion] `json:"exhaustion,omitzero" yd:"systemGenerated"`
 }
 
 func (s *SimulatorComputeSource) GetId() string   { v, _ := s.Id.Get(); return v }
@@ -1587,26 +2379,55 @@ func (s *SimulatorComputeSource) GetName() string { return s.Name }
 
 // Extends Instance to add fields specific to the Simulator compute source.
 type SimulatorInstance struct {
-	Id                optional.Optional[InstanceId]     `json:"id,omitzero"`
-	CreatedTime       optional.Optional[time.Time]      `json:"createdTime,omitzero"`
-	Provider          optional.Optional[CloudProvider]  `json:"provider,omitzero"`
-	InstanceType      optional.Optional[string]         `json:"instanceType,omitzero"`
-	Region            optional.Optional[string]         `json:"region,omitzero"`
-	Subregion         optional.Optional[string]         `json:"subregion,omitzero"`
-	ImageId           optional.Optional[string]         `json:"imageId,omitzero"`
-	Hostname          optional.Optional[string]         `json:"hostname,omitzero"`
-	PrivateIpAddress  optional.Optional[string]         `json:"privateIpAddress,omitzero"`
-	PublicIpAddress   optional.Optional[string]         `json:"publicIpAddress,omitzero"`
-	Spot              bool                              `json:"spot"`
-	Status            optional.Optional[InstanceStatus] `json:"status,omitzero"`
-	StatusChangedTime optional.Optional[time.Time]      `json:"statusChangedTime,omitzero"`
-	NextStatus        optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
+	// The unique identifier for this instance formed from the YellowDog Compute Source ID and the
+	// provider supplied instance ID
+	Id optional.Optional[InstanceId] `json:"id,omitzero"`
+
+	// The date and time when this instance was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero"`
+
+	// The cloud provider that supplies this instance.
+	Provider optional.Optional[CloudProvider] `json:"provider,omitzero"`
+
+	// The machine type of this instance.
+	InstanceType optional.Optional[string] `json:"instanceType,omitzero"`
+
+	// The region where this instance is provisioned.
+	Region optional.Optional[string] `json:"region,omitzero"`
+
+	// The subregion where this instance is provisioned.
+	Subregion optional.Optional[string] `json:"subregion,omitzero"`
+
+	// The machine image ID used for this instance.
+	ImageId optional.Optional[string] `json:"imageId,omitzero"`
+
+	// The hostname of this instance.
+	Hostname optional.Optional[string] `json:"hostname,omitzero"`
+
+	// The private IP address of this instance.
+	PrivateIpAddress optional.Optional[string] `json:"privateIpAddress,omitzero"`
+
+	// The public IP address of this instance.
+	PublicIpAddress optional.Optional[string] `json:"publicIpAddress,omitzero"`
+
+	// Indicates if this instance was provisioned via spot pricing vs on-demand.
+	Spot bool `json:"spot"`
+
+	// The status of this instance.
+	Status optional.Optional[InstanceStatus] `json:"status,omitzero"`
+
+	// The date and time when the status last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero"`
+
+	// The next status of this instance when a status transition has been requested of the provider.
+	NextStatus optional.Optional[InstanceStatus] `json:"nextStatus,omitzero"`
 }
 
 func (s *SimulatorInstance) GetId() InstanceId { v, _ := s.Id.Get(); return v }
 
 // Instructs YellowDog Compute to use a single compute source for the compute requirement.
 type SingleSourceProvisionStrategy struct {
+	// The compute sources to use for the compute requirement.
 	Sources []ComputeSource `json:"sources"`
 }
 
@@ -1682,6 +2503,7 @@ func (s *SourcesAllowance) GetId() string { v, _ := s.Id.Get(); return v }
 // Instructs YellowDog Compute to split the provision of instances as evenly as possible across the
 // compute sources.
 type SplitProvisionStrategy struct {
+	// The compute sources to use for the compute requirement.
 	Sources []ComputeSource `json:"sources"`
 }
 
@@ -1742,27 +2564,61 @@ type StringAttributeValue struct {
 
 // Defines a task to be executed as part of a WorkRequirement.
 type Task struct {
-	Id                    optional.Optional[string]          `json:"id,omitzero" yd:"systemGenerated"`
-	Name                  optional.Optional[string]          `json:"name,omitzero"`
-	Tag                   optional.Optional[string]          `json:"tag,omitzero"`
-	TaskType              optional.Optional[string]          `json:"taskType,omitzero"`
-	Status                optional.Optional[TaskStatus]      `json:"status,omitzero" yd:"systemGenerated"`
-	RetryCount            optional.Optional[int]             `json:"retryCount,omitzero" yd:"systemGenerated"`
-	Arguments             []string                           `json:"arguments,omitempty"`
-	TaskData              optional.Optional[string]          `json:"taskData,omitzero"`
-	Environment           map[string]string                  `json:"environment,omitempty"`
-	StartedTime           optional.Optional[time.Time]       `json:"startedTime,omitzero"`
-	FinishedTime          optional.Optional[time.Time]       `json:"finishedTime,omitzero"`
-	WorkingTime           optional.Optional[TaskWorkingTime] `json:"workingTime,omitzero"`
-	AbortRequestedTime    optional.Optional[time.Time]       `json:"abortRequestedTime,omitzero"`
-	Data                  optional.Optional[TaskData]        `json:"data,omitzero"`
-	Timeout               optional.Optional[Duration]        `json:"timeout,omitzero"`
-	TaskGroupId           optional.Optional[string]          `json:"taskGroupId,omitzero" yd:"systemGenerated"`
-	NodeId                optional.Optional[string]          `json:"nodeId,omitzero" yd:"systemGenerated"`
-	WorkerId              optional.Optional[string]          `json:"workerId,omitzero" yd:"systemGenerated"`
-	Errors                []TaskError                        `json:"errors,omitempty" yd:"systemGenerated"`
-	ResubmittedToTaskId   optional.Optional[string]          `json:"resubmittedToTaskId,omitzero" yd:"systemGenerated"`
-	ResubmittedFromTaskId optional.Optional[string]          `json:"resubmittedFromTaskId,omitzero" yd:"systemGenerated"`
+	Id optional.Optional[string] `json:"id,omitzero" yd:"systemGenerated"`
+
+	// The user allocated name used to uniquely identify the task within its task group.
+	Name optional.Optional[string] `json:"name,omitzero"`
+
+	Tag optional.Optional[string] `json:"tag,omitzero"`
+
+	// The type of the task, used to identify the program to use to execute the task.
+	TaskType optional.Optional[string] `json:"taskType,omitzero"`
+
+	// The task status.
+	Status optional.Optional[TaskStatus] `json:"status,omitzero" yd:"systemGenerated"`
+
+	// How many times the task has failed and then been set back to TaskStatusReady to be retried.
+	RetryCount optional.Optional[int] `json:"retryCount,omitzero" yd:"systemGenerated"`
+
+	// A list of arguments that will be passed to the task type run command when the task is executed.
+	Arguments []string `json:"arguments,omitempty"`
+
+	// The data to be passed to the Worker when the task is started.
+	TaskData optional.Optional[string] `json:"taskData,omitzero"`
+
+	// A map containing environment variable values that will be added to the process environment when
+	// the task is executed.
+	Environment map[string]string `json:"environment,omitempty"`
+
+	// The time the task was last started by a Worker.
+	StartedTime optional.Optional[time.Time] `json:"startedTime,omitzero"`
+
+	// The time the task was finished.
+	FinishedTime optional.Optional[time.Time] `json:"finishedTime,omitzero"`
+
+	// The times taken to do the task measured from the worker.
+	WorkingTime optional.Optional[TaskWorkingTime] `json:"workingTime,omitzero"`
+
+	// The time when task abort was requested.
+	AbortRequestedTime optional.Optional[time.Time] `json:"abortRequestedTime,omitzero"`
+
+	// Task data requirement specifications.
+	Data optional.Optional[TaskData] `json:"data,omitzero"`
+
+	// The maximum time that a worker should attempt to execute the task for before failing it.
+	Timeout optional.Optional[Duration] `json:"timeout,omitzero"`
+
+	TaskGroupId optional.Optional[string] `json:"taskGroupId,omitzero" yd:"systemGenerated"`
+	NodeId      optional.Optional[string] `json:"nodeId,omitzero" yd:"systemGenerated"`
+	WorkerId    optional.Optional[string] `json:"workerId,omitzero" yd:"systemGenerated"`
+	Errors      []TaskError               `json:"errors,omitempty" yd:"systemGenerated"`
+
+	// The id of the new Task that was created when this Task errored and was TaskStatusResubmitted to
+	// another TaskGroup. There may be a negligible delay between this Task being marked as
+	// TaskStatusResubmitted, and this field being populated.
+	ResubmittedToTaskId optional.Optional[string] `json:"resubmittedToTaskId,omitzero" yd:"systemGenerated"`
+
+	ResubmittedFromTaskId optional.Optional[string] `json:"resubmittedFromTaskId,omitzero" yd:"systemGenerated"`
 }
 
 type TaskData struct {
@@ -1783,14 +2639,25 @@ type TaskDataOutput struct {
 
 // Holds details of an error that occurred during execution of the task.
 type TaskError struct {
-	Timestamp       time.Time                     `json:"timestamp"`
-	NodeId          optional.Optional[string]     `json:"nodeId,omitzero"`
-	WorkerId        optional.Optional[string]     `json:"workerId,omitzero"`
-	Error           string                        `json:"error"`
+	// The time at which the error occurred.
+	Timestamp time.Time `json:"timestamp"`
+
+	// The ID of the node where the error occurred.
+	NodeId optional.Optional[string] `json:"nodeId,omitzero"`
+
+	// The ID of the worker where the error occurred.
+	WorkerId optional.Optional[string] `json:"workerId,omitzero"`
+
+	// A description of the error.
+	Error string `json:"error"`
+
 	ErrorType       string                        `json:"errorType" yd:"default=UNKNOWN_ERROR"`
 	StatusAtFailure optional.Optional[TaskStatus] `json:"statusAtFailure,omitzero"`
 	ProcessExitCode optional.Optional[int]        `json:"processExitCode,omitzero"`
-	CausedFailure   optional.Optional[bool]       `json:"causedFailure,omitzero"`
+
+	// Whether this TaskError was the cause of the Task moving to a TaskStatusFailed state. Can be null
+	// if the agent is an old version.
+	CausedFailure optional.Optional[bool] `json:"causedFailure,omitzero"`
 }
 
 // Deprecated: Use RetryPolicy instead
@@ -1805,7 +2672,11 @@ type TaskErrorMatcher struct {
 type TaskErrorSelector struct {
 	ErrorTypes        optional.Optional[Selection[string]]     `json:"errorTypes,omitzero"`
 	StatusesAtFailure optional.Optional[Selection[TaskStatus]] `json:"statusesAtFailure,omitzero"`
-	ProcessExitCodes  optional.Optional[Selection[int]]        `json:"processExitCodes,omitzero"`
+
+	// A Selection of the process exit codes the Task must have errored for, can be null.
+	//
+	// Note that if there is a processExitCode, the error type must be TaskErrorTypeProcessNonZeroExit.
+	ProcessExitCodes optional.Optional[Selection[int]] `json:"processExitCodes,omitzero"`
 }
 
 type TaskErrorType struct {
@@ -1813,22 +2684,53 @@ type TaskErrorType struct {
 
 // Defines a group of tasks to be executed as part of a WorkRequirement.
 type TaskGroup struct {
-	Id                       optional.Optional[string]          `json:"id,omitzero" yd:"systemGenerated"`
-	Tag                      optional.Optional[string]          `json:"tag,omitzero"`
-	Name                     string                             `json:"name"`
-	Status                   optional.Optional[TaskGroupStatus] `json:"status,omitzero" yd:"systemGenerated"`
-	StatusChangedTime        optional.Optional[time.Time]       `json:"statusChangedTime,omitzero" yd:"systemGenerated"`
-	Priority                 float64                            `json:"priority"`
-	DependentOn              optional.Optional[string]          `json:"dependentOn,omitzero"`
-	Dependencies             []string                           `json:"dependencies,omitempty"`
-	Starved                  bool                               `json:"starved"`
-	WaitingOnDependency      bool                               `json:"waitingOnDependency"`
-	FinishIfAllTasksFinished bool                               `json:"finishIfAllTasksFinished" yd:"default=true"`
-	FinishIfAnyTaskFailed    bool                               `json:"finishIfAnyTaskFailed"`
-	CompletedTaskTtl         optional.Optional[Duration]        `json:"completedTaskTtl,omitzero"`
-	RunSpecification         RunSpecification                   `json:"runSpecification"`
-	TaskSummary              optional.Optional[TaskSummary]     `json:"taskSummary,omitzero" yd:"systemGenerated"`
-	TaskTemplate             optional.Optional[TaskTemplate]    `json:"taskTemplate,omitzero"`
+	Id  optional.Optional[string] `json:"id,omitzero" yd:"systemGenerated"`
+	Tag optional.Optional[string] `json:"tag,omitzero"`
+
+	// The user allocated name used to uniquely identify the task group within its work requirement.
+	Name string `json:"name"`
+
+	// The task group status.
+	Status optional.Optional[TaskGroupStatus] `json:"status,omitzero" yd:"systemGenerated"`
+
+	// The date and time when the status last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero" yd:"systemGenerated"`
+
+	// The task group priority.
+	Priority float64 `json:"priority"`
+
+	// The name of another task group within the same WorkRequirement that must be successfully
+	// completed before the task group is started.
+	//
+	// Deprecated: use Dependencies instead
+	DependentOn optional.Optional[string] `json:"dependentOn,omitzero"`
+
+	// The names of other task groups within the same WorkRequirement that must be successfully
+	// completed before the task group is started.
+	Dependencies []string `json:"dependencies,omitempty"`
+
+	// Indicates if the task group is unable to claim any workers.
+	Starved bool `json:"starved"`
+
+	// Indicates if the task group is waiting for a dependency task group to finish.
+	WaitingOnDependency bool `json:"waitingOnDependency"`
+
+	// If true, the task group will finish automatically once all contained tasks are finished.
+	FinishIfAllTasksFinished bool `json:"finishIfAllTasksFinished" yd:"default=true"`
+
+	// If true, the task group will finish automatically if any contained tasks fail.
+	FinishIfAnyTaskFailed bool `json:"finishIfAnyTaskFailed"`
+
+	// The time to live for completed tasks. If set, tasks that have been completed for longer than this
+	// period will be deleted.
+	CompletedTaskTtl optional.Optional[Duration] `json:"completedTaskTtl,omitzero"`
+
+	// The run specification which determines the YellowDog Scheduler behaviours when it is executing
+	// the tasks within the task group.
+	RunSpecification RunSpecification `json:"runSpecification"`
+
+	TaskSummary  optional.Optional[TaskSummary]  `json:"taskSummary,omitzero" yd:"systemGenerated"`
+	TaskTemplate optional.Optional[TaskTemplate] `json:"taskTemplate,omitzero"`
 }
 
 type TaskSummary struct {
@@ -1858,6 +2760,7 @@ type Track struct {
 // Instructs YellowDog Compute to provision instances by acquiring the maximum available from each
 // compute source in order, until the required number of instances is reached.
 type WaterfallProvisionStrategy struct {
+	// The compute sources to use for the compute requirement.
 	Sources []ComputeSource `json:"sources"`
 }
 
@@ -1893,23 +2796,47 @@ func (w *WaterfallProvisionStrategy) UnmarshalJSON(data []byte) error {
 // This class is the main model object within the YellowDog Scheduler API. It is passed between the
 // service and clients in order to request work to be done and to monitor the state of that work.
 type WorkRequirement struct {
-	Id                optional.Optional[string]                `json:"id,omitzero" yd:"systemGenerated"`
-	TaskGroups        []TaskGroup                              `json:"taskGroups,omitempty"`
-	CreatedTime       optional.Optional[time.Time]             `json:"createdTime,omitzero" yd:"systemGenerated"`
-	Tag               optional.Optional[string]                `json:"tag,omitzero"`
-	Namespace         string                                   `json:"namespace"`
-	Name              string                                   `json:"name"`
-	Status            optional.Optional[WorkRequirementStatus] `json:"status,omitzero" yd:"systemGenerated"`
-	StatusChangedTime optional.Optional[time.Time]             `json:"statusChangedTime,omitzero" yd:"systemGenerated"`
-	Priority          float64                                  `json:"priority"`
+	// The ID of the work requirement that is generated by YellowDog Scheduler when the requirement is
+	// first submitted.
+	Id optional.Optional[string] `json:"id,omitzero" yd:"systemGenerated"`
+
+	// The task groups containing tasks to be executed.
+	TaskGroups []TaskGroup `json:"taskGroups,omitempty"`
+
+	// The date and time when the work requirement was first submitted to YellowDog Scheduler.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero" yd:"systemGenerated"`
+
+	Tag optional.Optional[string] `json:"tag,omitzero"`
+
+	// The user allocated namespace used to group work requirements and other objects together.
+	Namespace string `json:"namespace"`
+
+	// The user allocated name used to uniquely identify the work requirement within its namespace.
+	Name string `json:"name"`
+
+	// The status of the work requirement.
+	Status optional.Optional[WorkRequirementStatus] `json:"status,omitzero" yd:"systemGenerated"`
+
+	// The date and time when the status last changed
+	StatusChangedTime optional.Optional[time.Time] `json:"statusChangedTime,omitzero" yd:"systemGenerated"`
+
+	// The priority of the work requirement.
+	Priority float64 `json:"priority"`
 }
 
 // Describes a Worker managed by the YellowDog Scheduler service.
 type Worker struct {
-	Id             optional.Optional[string]       `json:"id,omitzero"`
-	Status         optional.Optional[WorkerStatus] `json:"status,omitzero"`
-	TaskGroupId    optional.Optional[string]       `json:"taskGroupId,omitzero"`
-	RegisteredTime optional.Optional[time.Time]    `json:"registeredTime,omitzero"`
+	Id optional.Optional[string] `json:"id,omitzero"`
+
+	// The status of the worker.
+	Status optional.Optional[WorkerStatus] `json:"status,omitzero"`
+
+	// The ID of the task group that has a claim on the worker, if any. A worker is claimed by at most
+	// one task group.
+	TaskGroupId optional.Optional[string] `json:"taskGroupId,omitzero"`
+
+	// The time at which the worker was registered.
+	RegisteredTime optional.Optional[time.Time] `json:"registeredTime,omitzero"`
 }
 
 type WorkerPoolNodeConfiguration struct {
@@ -1919,17 +2846,29 @@ type WorkerPoolNodeConfiguration struct {
 
 // Defines a secret token shared with an agent in advance of its registration.
 type WorkerPoolToken struct {
-	Secret     optional.Optional[string]    `json:"secret,omitzero"`
+	// The token secret.
+	Secret optional.Optional[string] `json:"secret,omitzero"`
+
+	// The token expiry time.
 	ExpiryTime optional.Optional[time.Time] `json:"expiryTime,omitzero"`
 }
 
 // A summary of a group of workers.
 type WorkerSummary struct {
-	StatusCounts       map[WorkerStatus]int64       `json:"statusCounts,omitempty"`
-	ClaimedWorkerCount int                          `json:"claimedWorkerCount"`
-	LastClaimedTime    optional.Optional[time.Time] `json:"lastClaimedTime,omitzero"`
-	LastReleasedTime   optional.Optional[time.Time] `json:"lastReleasedTime,omitzero"`
-	LastUpdatedTime    optional.Optional[time.Time] `json:"lastUpdatedTime,omitzero"`
+	// The number of workers in each status.
+	StatusCounts map[WorkerStatus]int64 `json:"statusCounts,omitempty"`
+
+	// The number of workers that are claimed.
+	ClaimedWorkerCount int `json:"claimedWorkerCount"`
+
+	// The last time one of these workers was claimed.
+	LastClaimedTime optional.Optional[time.Time] `json:"lastClaimedTime,omitzero"`
+
+	// The last time one of these workers was released.
+	LastReleasedTime optional.Optional[time.Time] `json:"lastReleasedTime,omitzero"`
+
+	// The last time this summary was updated.
+	LastUpdatedTime optional.Optional[time.Time] `json:"lastUpdatedTime,omitzero"`
 }
 
 const (
@@ -1990,6 +2929,8 @@ const (
 	TaskErrorTypeInputNotFound      = "INPUT_NOT_FOUND"
 	// No longer raised, as a task status transition is no longer refused when its worker has been
 	// released.
+	//
+	// Deprecated: Do not use.
 	TaskErrorTypeTransitionRefused   = "TRANSITION_REFUSED"
 	TaskErrorTypeUnableWriteTaskData = "UNABLE_WRITE_TASK_DATA"
 )

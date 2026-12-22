@@ -118,7 +118,9 @@ type KeyringSummary struct {
 }
 
 type NamespaceSearch struct {
-	Namespace         optional.Optional[string]              `json:"namespace,omitzero"`
+	// Deprecated: Do not use.
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
 	Namespaces        []string                               `json:"namespaces,omitempty"`
 	NamespaceContains optional.Optional[string]              `json:"namespaceContains,omitzero"`
 	Deletable         optional.Optional[bool]                `json:"deletable,omitzero"`
@@ -208,6 +210,9 @@ type DashboardRequest struct {
 type NamespacePolicySearch struct {
 	SortField     optional.Optional[string]              `json:"sortField,omitzero"`
 	SortDirection optional.Optional[model.SortDirection] `json:"sortDirection,omitzero"`
-	Namespace     optional.Optional[string]              `json:"namespace,omitzero"`
-	Namespaces    []string                               `json:"namespaces,omitempty"`
+
+	// Deprecated: Do not use.
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
+	Namespaces []string `json:"namespaces,omitempty"`
 }

@@ -7,33 +7,48 @@ import "github.com/yellowdogai/yellowdog-sdk-go/model"
 import "time"
 
 type MachineImageFamilySearch struct {
-	SortField              optional.Optional[string]              `json:"sortField,omitzero"`
-	SortDirection          optional.Optional[model.SortDirection] `json:"sortDirection,omitzero"`
-	IncludePublic          bool                                   `json:"includePublic"`
-	Namespace              optional.Optional[string]              `json:"namespace,omitzero"`
-	Namespaces             []string                               `json:"namespaces,omitempty"`
-	FamilyName             optional.Optional[string]              `json:"familyName,omitzero"`
-	GroupName              optional.Optional[string]              `json:"groupName,omitzero"`
-	OsType                 optional.Optional[model.ImageOsType]   `json:"osType,omitzero"`
-	FamilyCreatedTime      optional.Optional[model.InstantRange]  `json:"familyCreatedTime,omitzero"`
-	GroupCreatedTime       optional.Optional[model.InstantRange]  `json:"groupCreatedTime,omitzero"`
-	ImageCreatedTime       optional.Optional[model.InstantRange]  `json:"imageCreatedTime,omitzero"`
-	Providers              []model.CloudProvider                  `json:"providers,omitempty"`
-	Regions                []string                               `json:"regions,omitempty"`
-	SupportedInstanceTypes []string                               `json:"supportedInstanceTypes,omitempty"`
-	MetadataFilters        []MetadataFilter                       `json:"metadataFilters,omitempty"`
+	SortField     optional.Optional[string]              `json:"sortField,omitzero"`
+	SortDirection optional.Optional[model.SortDirection] `json:"sortDirection,omitzero"`
+	IncludePublic bool                                   `json:"includePublic"`
+
+	// Deprecated: Do not use.
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
+	Namespaces             []string                              `json:"namespaces,omitempty"`
+	FamilyName             optional.Optional[string]             `json:"familyName,omitzero"`
+	GroupName              optional.Optional[string]             `json:"groupName,omitzero"`
+	OsType                 optional.Optional[model.ImageOsType]  `json:"osType,omitzero"`
+	FamilyCreatedTime      optional.Optional[model.InstantRange] `json:"familyCreatedTime,omitzero"`
+	GroupCreatedTime       optional.Optional[model.InstantRange] `json:"groupCreatedTime,omitzero"`
+	ImageCreatedTime       optional.Optional[model.InstantRange] `json:"imageCreatedTime,omitzero"`
+	Providers              []model.CloudProvider                 `json:"providers,omitempty"`
+	Regions                []string                              `json:"regions,omitempty"`
+	SupportedInstanceTypes []string                              `json:"supportedInstanceTypes,omitempty"`
+	MetadataFilters        []MetadataFilter                      `json:"metadataFilters,omitempty"`
 }
 
 // Provides a summary of a Machine Image Family including the ID that can be used to retrieve the
 // full object.
 type MachineImageFamilySummary struct {
-	Id          optional.Optional[string]            `json:"id,omitzero"`
-	Namespace   optional.Optional[string]            `json:"namespace,omitzero"`
-	Name        optional.Optional[string]            `json:"name,omitzero"`
-	CreatedTime optional.Optional[time.Time]         `json:"createdTime,omitzero"`
-	Access      optional.Optional[model.ImageAccess] `json:"access,omitzero"`
-	OsType      optional.Optional[model.ImageOsType] `json:"osType,omitzero"`
-	Owned       optional.Optional[bool]              `json:"owned,omitzero"`
+	Id optional.Optional[string] `json:"id,omitzero"`
+
+	// The user allocated namespace used to group machine image families and other objects together.
+	Namespace optional.Optional[string] `json:"namespace,omitzero"`
+
+	// The user allocated name used to uniquely identify the machine image family within its namespace.
+	Name optional.Optional[string] `json:"name,omitzero"`
+
+	// The date and time when the machine image family was first created.
+	CreatedTime optional.Optional[time.Time] `json:"createdTime,omitzero"`
+
+	// The access level for this machine image family and any contained groups and images.
+	Access optional.Optional[model.ImageAccess] `json:"access,omitzero"`
+
+	// The operating system type of all images within this machine image family.
+	OsType optional.Optional[model.ImageOsType] `json:"osType,omitzero"`
+
+	// Indicates if the machine image family is owned by the authenticated account.
+	Owned optional.Optional[bool] `json:"owned,omitzero"`
 }
 
 type MetadataFilter struct {
